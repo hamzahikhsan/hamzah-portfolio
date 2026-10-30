@@ -64,11 +64,11 @@ export default function HomePage() {
       </div>
 
       {/* 3. SECTION: CREATING MY OWN PATH (1:1 with Won J You .section.is--home-quoute & .road) */}
-      <section className="py-20 sm:py-32 px-6 sm:px-12 bg-[var(--bg-canvas)] transition-colors duration-300">
+      <section className="py-16 sm:py-32 px-5 sm:px-12 bg-[var(--bg-canvas)] transition-colors duration-300">
         <div className="max-w-[1720px] mx-auto">
           {/* Massive Display Headline */}
-          <div className="mb-10 sm:mb-16">
-            <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl md:text-8xl lg:text-[9.5vw] font-bold uppercase tracking-tight leading-[0.85]">
+          <div className="mb-8 sm:mb-16">
+            <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-4xl sm:text-7xl md:text-8xl lg:text-[9.5vw] font-bold uppercase tracking-tight leading-[0.88]">
               <span className="text-[#F10000]">CREATING MY.</span>
               <br />
               <span className="stroke">OWN PATH</span>
@@ -76,12 +76,12 @@ export default function HomePage() {
           </div>
 
           {/* 1:1 Won J You Quote Row with Inline Photographic Strip & Giant Red SVG Mark */}
-          <div className="relative mb-20 sm:mb-28 pb-12 sm:pb-20 border-b border-[var(--text-main)]/15">
-            <div className="max-w-[88%] sm:max-w-[82%]">
-              <div className="font-['Right_Grotesk',Impact,sans-serif] text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.12] text-[var(--text-main)]">
+          <div className="relative mb-16 sm:mb-28 pb-10 sm:pb-20 border-b border-[var(--text-main)]/15">
+            <div className="max-w-[92%] sm:max-w-[82%]">
+              <div className="font-['Right_Grotesk',Impact,sans-serif] text-xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.15] text-[var(--text-main)]">
                 Do not follow where the path may lead
                 {/* Inline 4-photo strip collage 1:1 with Won J You */}
-                <span className="inline-block mx-2 sm:mx-3 align-middle w-[130px] sm:w-[190px] lg:w-[240px] aspect-[546/250] rounded-sm overflow-hidden border border-[var(--text-main)]/20 shadow-md">
+                <span className="inline-block mx-1.5 sm:mx-3 align-middle w-[95px] sm:w-[190px] lg:w-[240px] aspect-[546/250] rounded-sm overflow-hidden border border-[var(--text-main)]/20 shadow-md">
                   <img
                     src="/assets/644cfbdabc0ae1d3280af086_Quoute_Img.jpg"
                     alt="Candid film frames"
@@ -91,7 +91,7 @@ export default function HomePage() {
                 Go instead where there is no path and leave a trail.
               </div>
 
-              <div className="mt-6 sm:mt-8 text-xs sm:text-sm md:text-base uppercase tracking-widest text-[#F10000] font-bold">
+              <div className="mt-4 sm:mt-8 text-xs sm:text-sm md:text-base uppercase tracking-widest text-[#F10000] font-bold">
                 Ralph Waldo Emerson
               </div>
             </div>

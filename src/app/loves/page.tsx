@@ -46,8 +46,7 @@ export default function LovesPage() {
         massiveTitle="MY LOVES"
         leftDescriptors={["Craft", "Motion", "Discipline", "Culture"]}
         missionText="The disciplines, philosophies, and obsessions that fuel my creative engine every single day."
-        portraitImage="/assets/hamzah-formal-crop.webp"
-        revealImage="/assets/hamzah-casual-crop.webp"
+        portraitImage="/assets/64a774cd6359407b8e551ba2_motorcycle_2x.webp"
       />
 
       <div className="max-w-[1920px] mx-auto px-6 sm:px-12 pt-16 sm:pt-24">

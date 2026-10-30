@@ -79,6 +79,7 @@ export const Hero: React.FC = () => {
           aria-label="HAMZAH IKHSAN"
           role="heading"
           aria-level={1}
+          className="w-full h-[95px] sm:h-auto block overflow-visible"
           style={{ display: "block", overflow: "visible" }}
         >
           <text

@@ -49,8 +49,7 @@ export default function LifePage() {
         massiveTitle="MY LIFE"
         leftDescriptors={["Rebel", "Self-Taught", "MVP Builder", "Educator"]}
         missionText="Chronicles of an unconventional designer refusing the corporate agency playbook, building products from first principles."
-        portraitImage="/assets/hamzah-formal-crop.webp"
-        revealImage="/assets/hamzah-casual-crop.webp"
+        portraitImage="/assets/64aa81360b9982d5e08de2ba_skydiving.webp"
       />
 
       {/* Chapter Header */}

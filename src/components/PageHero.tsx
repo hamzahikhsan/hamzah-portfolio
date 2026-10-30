@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { InteractivePortrait } from "@/components/motion/InteractivePortrait";
 
 interface PageHeroProps {
@@ -17,7 +18,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
   missionText = "My passion is creating meaningful products for the world that solves real problems, delights users and exceeds expectations.",
   massiveTitle,
   portraitImage = "/assets/hamzah-formal-crop.webp",
-  revealImage = "/assets/hamzah-casual-crop.webp",
+  revealImage,
   minHeight = "100svh",
 }) => {
   return (
@@ -68,11 +69,17 @@ export const PageHero: React.FC<PageHeroProps> = ({
               className="w-full h-full"
             />
           ) : (
-            <img
-              src={portraitImage}
-              alt={massiveTitle}
-              className="w-full h-full object-contain object-bottom pointer-events-none select-none filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
-            />
+            <motion.div
+              animate={{ y: [-4, 4, -4] }}
+              transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
+              className="w-full h-full flex items-end justify-center"
+            >
+              <img
+                src={portraitImage}
+                alt={massiveTitle}
+                className="w-full h-full max-h-[82vh] object-contain object-bottom pointer-events-none select-none filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.55)]"
+              />
+            </motion.div>
           )}
         </div>
       </div>
@@ -90,6 +97,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
           aria-label={massiveTitle}
           role="heading"
           aria-level={1}
+          className="w-full h-[95px] sm:h-auto block overflow-visible"
           style={{ display: "block", overflow: "visible" }}
         >
           <text

@@ -3,6 +3,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { SplashScreen } from "@/components/motion/SplashScreen";
 import { CustomCursor } from "@/components/motion/CustomCursor";
+import { PageTransitionOverlay } from "@/components/motion/PageTransitionOverlay";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SplashScreen />
           <CustomCursor />
+          <PageTransitionOverlay />
           <Navbar />
           {children}
         </ThemeProvider>
