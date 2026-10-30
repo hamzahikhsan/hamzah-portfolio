@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { SplashScreen } from "@/components/motion/SplashScreen";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { PageTransitionOverlay } from "@/components/motion/PageTransitionOverlay";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScroll";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
@@ -39,11 +40,13 @@ export default function RootLayout({
     <html lang="en" className="dark scroll-smooth antialiased" suppressHydrationWarning>
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] font-sans-clean transition-colors duration-300">
         <ThemeProvider>
-          <SplashScreen />
-          <CustomCursor />
-          <PageTransitionOverlay />
-          <Navbar />
-          {children}
+          <SmoothScrollProvider>
+            <SplashScreen />
+            <CustomCursor />
+            <PageTransitionOverlay />
+            <Navbar />
+            {children}
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

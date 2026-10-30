@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 interface ValueItem {
   title: string;
@@ -52,8 +53,8 @@ export const Manifesto: React.FC = () => {
     <section id="loves" className="py-24 sm:py-36 px-6 sm:px-12 bg-[var(--bg-canvas)] transition-colors duration-300">
       <div className="max-w-[1920px] mx-auto">
         {/* Section Tag */}
-        <div className="text-sm font-medium text-[var(--text-muted)] mb-4">
-          My Values
+        <div className="text-xs uppercase tracking-widest text-[#F10000] font-bold mb-4">
+          [ 03 / OPERATING VALUES ]
         </div>
 
         {/* Massive Display Title */}
@@ -70,35 +71,40 @@ export const Manifesto: React.FC = () => {
           These values and principles drive everything that I do.
         </p>
 
-        {/* Minimalist 2-Column Values List with Glyphs */}
+        {/* Minimalist 2-Column Values List with Interactive Hover Expansion & Glyphs */}
         <div className="divide-y divide-[var(--text-main)]/15 border-y border-[var(--text-main)]/15">
           {VALUES.map((item, idx) => (
             <div
               key={idx}
-              className="py-10 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-start group"
+              className="py-10 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-start group relative transition-all duration-300 hover:bg-[#F10000]/[0.02] px-2 sm:px-4"
             >
-              {/* Title */}
-              <div className="md:col-span-4">
-                <h3 className="text-2xl sm:text-3xl font-bold text-[var(--text-main)] group-hover:text-[#F10000] transition-colors">
+              {/* Title with left translation on hover */}
+              <div className="md:col-span-4 flex items-start gap-4">
+                <span className="text-xs font-mono text-[#F10000] font-bold mt-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
+                  0{idx + 1} //
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[var(--text-main)] group-hover:text-[#F10000] group-hover:translate-x-2 transition-all duration-300">
                   {item.title}
                 </h3>
               </div>
 
               {/* Description */}
               <div className="md:col-span-6">
-                <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+                <p className="text-base sm:text-lg text-[var(--text-muted)] group-hover:text-[var(--text-main)] leading-relaxed font-normal transition-colors duration-300">
                   {item.description}
                 </p>
               </div>
 
-              {/* Glyph Icon */}
+              {/* Glyph Icon with Magnetic & Scale micro-interaction */}
               <div className="md:col-span-2 flex justify-start md:justify-end items-center">
-                <img
-                  src={item.glyph}
-                  alt=""
-                  aria-hidden="true"
-                  className="w-12 h-12 sm:w-16 sm:h-16 object-contain opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all filter brightness-90 contrast-125"
-                />
+                <Magnetic strength={0.4} radius={50}>
+                  <img
+                    src={item.glyph}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-12 h-12 sm:w-16 sm:h-16 object-contain opacity-70 group-hover:opacity-100 group-hover:scale-125 group-hover:rotate-6 transition-all duration-300 filter brightness-90 contrast-125 cursor-pointer"
+                  />
+                </Magnetic>
               </div>
             </div>
           ))}

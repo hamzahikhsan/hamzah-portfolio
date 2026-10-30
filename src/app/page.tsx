@@ -4,9 +4,13 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
+import { PathSection } from "@/components/PathSection";
 import { Manifesto } from "@/components/Manifesto";
 import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
+import { TiltCard } from "@/components/motion/TiltCard";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { Reveal } from "@/components/motion/Reveal";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 
 const CLIENT_LOGOS = [
@@ -64,71 +68,46 @@ export default function HomePage() {
       </div>
 
       {/* 3. SECTION: CREATING MY OWN PATH (1:1 with Won J You .section.is--home-quoute & .road) */}
-      <section className="py-16 sm:py-32 px-5 sm:px-12 bg-[var(--bg-canvas)] transition-colors duration-300">
-        <div className="max-w-[1720px] mx-auto">
-          {/* Massive Display Headline */}
-          <div className="mb-8 sm:mb-16">
-            <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-4xl sm:text-7xl md:text-8xl lg:text-[9.5vw] font-bold uppercase tracking-tight leading-[0.88]">
-              <span className="text-[#F10000]">CREATING MY.</span>
-              <br />
-              <span className="stroke">OWN PATH</span>
+      <PathSection />
+
+      {/* 4. SECTION: CHALLENGER OF CONVENTIONAL WISDOM */}
+      <section className="py-24 sm:py-36 px-6 sm:px-12 bg-[var(--bg-canvas)] border-t border-[var(--text-main)]/15 transition-colors duration-300">
+        <div className="max-w-[1920px] mx-auto">
+          {/* Headline */}
+          <div className="mb-16 sm:mb-24">
+            <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl md:text-8xl lg:text-[9.5vw] font-bold uppercase tracking-tight leading-[0.85]">
+              <Reveal variant="mask" y={80}>
+                <span className="stroke block">CHALLENGER OF</span>
+              </Reveal>
+              <Reveal variant="mask" y={80} delay={0.1}>
+                <span className="text-[var(--text-main)] block">CONVENTIONAL</span>
+              </Reveal>
+              <Reveal variant="mask" y={80} delay={0.2}>
+                <span className="text-[#F10000] block">WISDOM</span>
+              </Reveal>
             </h2>
           </div>
 
-          {/* 1:1 Won J You Quote Row with Inline Photographic Strip & Giant Red SVG Mark */}
-          <div className="relative mb-16 sm:mb-28 pb-10 sm:pb-20 border-b border-[var(--text-main)]/15">
-            <div className="max-w-[92%] sm:max-w-[82%]">
-              <div className="font-['Right_Grotesk',Impact,sans-serif] text-xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.15] text-[var(--text-main)]">
-                Do not follow where the path may lead
-                {/* Inline 4-photo strip collage 1:1 with Won J You */}
-                <span className="inline-block mx-1.5 sm:mx-3 align-middle w-[95px] sm:w-[190px] lg:w-[240px] aspect-[546/250] rounded-sm overflow-hidden border border-[var(--text-main)]/20 shadow-md">
-                  <img
-                    src="/assets/644cfbdabc0ae1d3280af086_Quoute_Img.jpg"
-                    alt="Candid film frames"
-                    className="w-full h-full object-cover filter grayscale contrast-115 hover:grayscale-0 transition-all duration-300"
-                  />
-                </span>
-                Go instead where there is no path and leave a trail.
-              </div>
-
-              <div className="mt-4 sm:mt-8 text-xs sm:text-sm md:text-base uppercase tracking-widest text-[#F10000] font-bold">
-                Ralph Waldo Emerson
-              </div>
-            </div>
-
-            {/* Giant red quotation mark SVG in bottom right 1:1 with Won J You */}
-            <div className="absolute right-0 bottom-2 sm:bottom-4 w-28 sm:w-44 md:w-60 lg:w-72 pointer-events-none opacity-85">
-              <svg width="100%" height="100%" viewBox="0 0 337 313" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M168.612 80.4367L169.551 80.2062L169.439 79.2461L160.541 2.87324L160.404 1.69278L159.238 1.92585C124.55 8.86343 95.7515 19.2804 72.8748 33.2046C50.4197 46.6784 32.9816 66.8767 20.5446 93.739C8.093 120.138 1.90458 155.166 1.90458 198.752V309.975V311.07H3H143.882H144.977V309.975V179.473V178.378H143.882H96.7659C96.4032 147.871 101.35 125.782 111.402 111.899C121.56 97.872 140.538 87.3321 168.612 80.4367ZM334.705 80.4367L335.653 80.2039L335.53 79.2357L325.891 2.86283L325.744 1.695L324.589 1.92585C289.901 8.86354 261.102 19.2807 238.225 33.2053C215.77 46.6791 198.332 66.8772 185.896 93.7392C173.444 120.139 167.256 155.166 167.256 198.752V309.975V311.07H168.351H309.975H311.07V309.975V179.473V178.378H309.975H262.858C262.496 147.871 267.442 125.782 277.495 111.899C287.653 97.872 306.63 87.3321 334.705 80.4367Z" stroke="#F10000" strokeWidth="2.19084"/>
-              </svg>
-            </div>
-          </div>
-
-          {/* 1:1 Won J You .road__row: Candid Studio Image & Editorial Bio Narrative */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center">
-            {/* Left Column: Studio Photo */}
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--text-main)]/15 filter grayscale contrast-110 hover:grayscale-0 transition-all duration-500 shadow-md">
+          {/* 2 Side-by-Side Candid Images with 3D Tilt & Parallax */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
+            <TiltCard maxTilt={5}>
+              <div className="relative aspect-[4/5] w-full overflow-hidden filter grayscale contrast-110 hover:grayscale-0 transition-all duration-500 shadow-xl cursor-pointer group">
                 <img
-                  src="/assets/64a5e5bea4914750bddf9387_www.webp"
-                  alt="Hamzah at whiteboard sketching systems"
-                  className="w-full h-full object-cover"
+                  src="/assets/644e5d21181bfed3d9b220c9_Chall_02.webp"
+                  alt="Studio process and exploration"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-            </div>
-
-            {/* Right Column: Narrative Editorial */}
-            <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
-              <p>
-                I’m an independent product designer and design-to-code sprint specialist who fell in love with digital craftsmanship, systems architecture, and the raw beauty of Swiss editorial typography.
-              </p>
-              <p>
-                My work bridges the dangerous chasm between static Figma mockups and production software. Having built <strong className="text-[var(--text-main)]">MAIOFFICE</strong> (6.1/7 SEQ, 9.7 NPS) and <strong className="text-[var(--text-main)]">LAJU POS</strong>, I focus on turning complex workflows into effortless, tactile experiences.
-              </p>
-              <p>
-                Beyond commercial builds, I lead vocational UI/UX training across 5 bootcamps and government institutes—empowering over 100 young designers to write code, respect typography, and create their own trail.
-              </p>
-            </div>
+            </TiltCard>
+            <TiltCard maxTilt={5}>
+              <div className="relative aspect-[4/5] w-full overflow-hidden filter grayscale contrast-110 hover:grayscale-0 transition-all duration-500 shadow-xl cursor-pointer group">
+                <img
+                  src="/assets/644e5d21a0c93f51888fd02d_Chall_03.webp"
+                  alt="Field observations and prototyping"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            </TiltCard>
           </div>
         </div>
       </section>
@@ -241,28 +220,32 @@ export default function HomePage() {
 
               {/* Slider Controls */}
               <div className="flex items-center gap-3">
-                <button
-                  onClick={() =>
-                    setActiveTestimonial((prev) =>
-                      prev === 0 ? TESTIMONIALS.length - 1 : prev - 1
-                    )
-                  }
-                  aria-label="Previous Testimonial"
-                  className="w-12 h-12 rounded-full border border-[var(--text-main)]/30 hover:border-[#F10000] hover:text-[#F10000] flex items-center justify-center transition-colors"
-                >
-                  <ArrowLeft className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={() =>
-                    setActiveTestimonial((prev) =>
-                      prev === TESTIMONIALS.length - 1 ? 0 : prev + 1
-                    )
-                  }
-                  aria-label="Next Testimonial"
-                  className="w-12 h-12 rounded-full border border-[var(--text-main)]/30 hover:border-[#F10000] hover:text-[#F10000] flex items-center justify-center transition-colors"
-                >
-                  <ArrowRight className="w-5 h-5" />
-                </button>
+                <Magnetic strength={0.4} radius={50}>
+                  <button
+                    onClick={() =>
+                      setActiveTestimonial((prev) =>
+                        prev === 0 ? TESTIMONIALS.length - 1 : prev - 1
+                      )
+                    }
+                    aria-label="Previous Testimonial"
+                    className="w-12 h-12 rounded-full border border-[var(--text-main)]/30 hover:border-[#F10000] hover:text-[#F10000] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="w-5 h-5" />
+                  </button>
+                </Magnetic>
+                <Magnetic strength={0.4} radius={50}>
+                  <button
+                    onClick={() =>
+                      setActiveTestimonial((prev) =>
+                        prev === TESTIMONIALS.length - 1 ? 0 : prev + 1
+                      )
+                    }
+                    aria-label="Next Testimonial"
+                    className="w-12 h-12 rounded-full border border-[var(--text-main)]/30 hover:border-[#F10000] hover:text-[#F10000] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ArrowRight className="w-5 h-5" />
+                  </button>
+                </Magnetic>
               </div>
             </div>
           </div>
