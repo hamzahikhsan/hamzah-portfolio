@@ -1,0 +1,121 @@
+"use client";
+
+import React from "react";
+import { InteractivePortrait } from "@/components/motion/InteractivePortrait";
+
+interface PageHeroProps {
+  leftDescriptors?: string[];
+  missionText?: string;
+  massiveTitle: string;
+  portraitImage?: string;
+  revealImage?: string;
+  minHeight?: string;
+}
+
+export const PageHero: React.FC<PageHeroProps> = ({
+  leftDescriptors = ["Rebel", "Entrepreneur", "Disruptor", "Designer"],
+  missionText = "My passion is creating meaningful products for the world that solves real problems, delights users and exceeds expectations.",
+  massiveTitle,
+  portraitImage = "/assets/hamzah-formal-crop.webp",
+  revealImage = "/assets/hamzah-casual-crop.webp",
+  minHeight = "100svh",
+}) => {
+  return (
+    <section
+      className="relative w-full overflow-hidden select-none bg-[var(--bg-canvas)] transition-colors duration-300"
+      style={{ minHeight }}
+    >
+      {/* Z-30: Top row — role descriptors (left) + mission (right) */}
+      <div className="relative z-30 max-w-[1720px] mx-auto w-full px-6 sm:px-12 pt-24 sm:pt-28 flex flex-col md:flex-row justify-between items-start gap-6 pointer-events-none">
+        <div className="pointer-events-auto">
+          <div
+            className="font-bold uppercase text-[var(--text-main)] leading-[1.05]"
+            style={{ fontSize: "clamp(18px, 2.4vw, 42px)", letterSpacing: "-0.01em" }}
+          >
+            {leftDescriptors.map((desc, idx) => (
+              <div key={idx}>{desc}</div>
+            ))}
+          </div>
+        </div>
+        <div
+          className="pointer-events-auto md:text-right"
+          style={{ maxWidth: "clamp(200px, 24vw, 420px)" }}
+        >
+          <p
+            className="font-normal text-[var(--text-main)] leading-snug opacity-90"
+            style={{ fontSize: "clamp(13px, 1.35vw, 22px)" }}
+          >
+            {missionText}
+          </p>
+        </div>
+      </div>
+
+      {/* Z-20: Portrait graphic layer — center bottom-aligned */}
+      <div
+        className="absolute inset-x-0 bottom-0 z-20 flex justify-center items-end pointer-events-none"
+        style={{ top: 0 }}
+      >
+        <div
+          className="relative pointer-events-auto h-full flex items-end justify-center"
+          style={{ width: "clamp(280px, 36vw, 660px)" }}
+        >
+          {revealImage ? (
+            <InteractivePortrait
+              baseImageUrl={portraitImage}
+              revealImageUrl={revealImage}
+              blobRadius={0.35}
+              blobFadeSpeed={2.2}
+              className="w-full h-full"
+            />
+          ) : (
+            <img
+              src={portraitImage}
+              alt={massiveTitle}
+              className="w-full h-full object-contain object-bottom pointer-events-none select-none filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
+            />
+          )}
+        </div>
+      </div>
+
+      {/* Z-10: Giant red SVG display text — BEHIND portrait */}
+      <div
+        className="absolute inset-x-0 z-10 pointer-events-none"
+        style={{ bottom: "-0.06em" }}
+      >
+        <svg
+          width="100%"
+          viewBox="0 0 1000 165"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label={massiveTitle}
+          role="heading"
+          aria-level={1}
+          style={{ display: "block", overflow: "visible" }}
+        >
+          <text
+            x="2"
+            y="148"
+            textLength="996"
+            lengthAdjust="spacingAndGlyphs"
+            fill="#F10000"
+            fontFamily="'Right Grotesk', 'PPRightGrotesk-TallBold', Impact, 'Arial Black', sans-serif"
+            fontWeight="800"
+            fontSize="160"
+            letterSpacing="-3"
+          >
+            {massiveTitle}
+          </text>
+        </svg>
+      </div>
+
+      {/* Z-25: Bottom gradient fade */}
+      <div
+        className="absolute inset-x-0 bottom-0 z-25 pointer-events-none"
+        style={{
+          height: "18vh",
+          backgroundImage: "linear-gradient(to bottom, transparent 0%, var(--bg-canvas) 100%)",
+        }}
+      />
+    </section>
+  );
+};

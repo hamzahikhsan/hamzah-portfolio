@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { PageHero } from "@/components/PageHero";
 import { Framework } from "@/components/Framework";
 import { Metrics } from "@/components/Metrics";
 import { NextChapter } from "@/components/motion/NextChapter";
@@ -40,11 +41,20 @@ const TOOLKIT = [
   },
 ];
 
-export default function AboutPage() {
+export default function LifePage() {
   return (
-    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] pt-28 sm:pt-36 transition-colors duration-300">
+    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] transition-colors duration-300">
+      {/* 1:1 Page Hero with Full-Bleed Display Text */}
+      <PageHero
+        massiveTitle="MY LIFE"
+        leftDescriptors={["Rebel", "Self-Taught", "MVP Builder", "Educator"]}
+        missionText="Chronicles of an unconventional designer refusing the corporate agency playbook, building products from first principles."
+        portraitImage="/assets/hamzah-formal-crop.webp"
+        revealImage="/assets/hamzah-casual-crop.webp"
+      />
+
       {/* Chapter Header */}
-      <section className="px-6 sm:px-12 pb-16 sm:pb-24 border-b border-[var(--text-main)]/15">
+      <section className="px-6 sm:px-12 py-16 sm:py-24 border-b border-[var(--text-main)]/15">
         <div className="max-w-[1920px] mx-auto">
           <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[#F10000] font-bold mb-6">
             <span>[ CHAPTER 02 / STORY &amp; ETHOS ]</span>

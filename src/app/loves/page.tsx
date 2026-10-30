@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
 import { Manifesto } from "@/components/Manifesto";
 import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
@@ -40,8 +40,17 @@ const PASSIONS = [
 
 export default function LovesPage() {
   return (
-    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] pt-28 sm:pt-36 transition-colors duration-300">
-      <div className="max-w-[1920px] mx-auto px-6 sm:px-12">
+    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] transition-colors duration-300">
+      {/* 1:1 Page Hero with Full-Bleed Display Text */}
+      <PageHero
+        massiveTitle="MY LOVES"
+        leftDescriptors={["Craft", "Motion", "Discipline", "Culture"]}
+        missionText="The disciplines, philosophies, and obsessions that fuel my creative engine every single day."
+        portraitImage="/assets/hamzah-formal-crop.webp"
+        revealImage="/assets/hamzah-casual-crop.webp"
+      />
+
+      <div className="max-w-[1920px] mx-auto px-6 sm:px-12 pt-16 sm:pt-24">
         {/* Header Ingress */}
         <div className="mb-16 sm:mb-24">
           <span className="text-xs sm:text-sm uppercase tracking-widest text-[#F10000] font-semibold block mb-4">

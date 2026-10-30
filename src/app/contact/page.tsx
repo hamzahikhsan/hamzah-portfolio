@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { PageHero } from "@/components/PageHero";
 import { Footer } from "@/components/Footer";
 import {
   Mail,
@@ -31,9 +32,18 @@ const FAQ_ITEMS = [
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] pt-28 sm:pt-36 transition-colors duration-300">
+    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] transition-colors duration-300">
+      {/* 1:1 Page Hero with Full-Bleed Display Text */}
+      <PageHero
+        massiveTitle="GET IN TOUCH"
+        leftDescriptors={["Direct Dispatch", "MVP Sprints", "Collaboration", "UTC+7 Jakarta"]}
+        missionText="Whether you require an end-to-end 10-day MVP sprint, an enterprise design token system, or a high-converting editorial presence."
+        portraitImage="/assets/hamzah-formal-crop.webp"
+        revealImage="/assets/hamzah-casual-crop.webp"
+      />
+
       {/* Chapter Header */}
-      <section className="px-6 sm:px-12 pb-16 sm:pb-24 border-b border-[var(--text-main)]/15">
+      <section className="px-6 sm:px-12 py-16 sm:py-24 border-b border-[var(--text-main)]/15">
         <div className="max-w-[1920px] mx-auto">
           <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[#F10000] font-bold mb-6">
             <span>[ CHAPTER 04 / INITIATE CONTACT ]</span>

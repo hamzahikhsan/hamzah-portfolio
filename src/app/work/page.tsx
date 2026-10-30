@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { PageHero } from "@/components/PageHero";
 import { CaseStudies } from "@/components/CaseStudies";
 import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
@@ -50,9 +51,18 @@ const SERVICES = [
 
 export default function WorkPage() {
   return (
-    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] pt-28 sm:pt-36 transition-colors duration-300">
+    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] transition-colors duration-300">
+      {/* 1:1 Page Hero with Full-Bleed Display Text */}
+      <PageHero
+        massiveTitle="SELECTED WORKS"
+        leftDescriptors={["User Experience", "Design Systems", "Frontend Execution", "10-Day MVP Sprints"]}
+        missionText="Treat your user the way you would want to be treated: respect attention, eliminate friction, and ship products that solve real problems."
+        portraitImage="/assets/hamzah-formal-crop.webp"
+        revealImage="/assets/hamzah-casual-crop.webp"
+      />
+
       {/* Chapter Header Ingress */}
-      <section className="px-6 sm:px-12 pb-16 sm:pb-24 border-b border-[var(--text-main)]/15">
+      <section className="px-6 sm:px-12 py-16 sm:py-24 border-b border-[var(--text-main)]/15">
         <div className="max-w-[1920px] mx-auto">
           <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[#F10000] font-bold mb-6">
             <span>[ CHAPTER 01 / WORKS &amp; CAPABILITIES ]</span>

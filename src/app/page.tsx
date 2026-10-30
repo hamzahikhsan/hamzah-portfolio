@@ -63,57 +63,71 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 3. SECTION: CREATING MY OWN PATH */}
-      <section className="py-24 sm:py-36 px-6 sm:px-12 bg-[var(--bg-canvas)] transition-colors duration-300">
-        <div className="max-w-[1920px] mx-auto">
-          {/* Headline: CREATING MY (Red) / OWN PATH (Stroke Outline) */}
-          <div className="mb-12 sm:mb-20">
-            <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl md:text-8xl lg:text-[10vw] font-bold uppercase tracking-tight leading-[0.85]">
+      {/* 3. SECTION: CREATING MY OWN PATH (1:1 with Won J You .section.is--home-quoute & .road) */}
+      <section className="py-20 sm:py-32 px-6 sm:px-12 bg-[var(--bg-canvas)] transition-colors duration-300">
+        <div className="max-w-[1720px] mx-auto">
+          {/* Massive Display Headline */}
+          <div className="mb-10 sm:mb-16">
+            <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl md:text-8xl lg:text-[9.5vw] font-bold uppercase tracking-tight leading-[0.85]">
               <span className="text-[#F10000]">CREATING MY.</span>
               <br />
               <span className="stroke">OWN PATH</span>
             </h2>
           </div>
 
-          {/* Ralph Waldo Emerson Quote */}
-          <div className="mb-16 sm:mb-24 flex items-start gap-4 max-w-3xl">
-            <div className="w-12 h-12 shrink-0 text-[#F10000] font-serif text-5xl leading-none">
-              &ldquo;
+          {/* 1:1 Won J You Quote Row with Inline Photographic Strip & Giant Red SVG Mark */}
+          <div className="relative mb-20 sm:mb-28 pb-12 sm:pb-20 border-b border-[var(--text-main)]/15">
+            <div className="max-w-[88%] sm:max-w-[82%]">
+              <div className="font-['Right_Grotesk',Impact,sans-serif] text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.12] text-[var(--text-main)]">
+                Do not follow where the path may lead
+                {/* Inline 4-photo strip collage 1:1 with Won J You */}
+                <span className="inline-block mx-2 sm:mx-3 align-middle w-[130px] sm:w-[190px] lg:w-[240px] aspect-[546/250] rounded-sm overflow-hidden border border-[var(--text-main)]/20 shadow-md">
+                  <img
+                    src="/assets/644cfbdabc0ae1d3280af086_Quoute_Img.jpg"
+                    alt="Candid film frames"
+                    className="w-full h-full object-cover filter grayscale contrast-115 hover:grayscale-0 transition-all duration-300"
+                  />
+                </span>
+                Go instead where there is no path and leave a trail.
+              </div>
+
+              <div className="mt-6 sm:mt-8 text-xs sm:text-sm md:text-base uppercase tracking-widest text-[#F10000] font-bold">
+                Ralph Waldo Emerson
+              </div>
             </div>
-            <div>
-              <p className="text-xl sm:text-2xl md:text-3xl font-light italic text-[var(--text-main)] leading-snug">
-                Do not go where the path may lead, go instead where there is no path and leave a trail.
-              </p>
-              <span className="block mt-4 text-xs sm:text-sm uppercase tracking-widest text-[var(--text-muted)]">
-                &mdash; Ralph Waldo Emerson
-              </span>
+
+            {/* Giant red quotation mark SVG in bottom right 1:1 with Won J You */}
+            <div className="absolute right-0 bottom-2 sm:bottom-4 w-28 sm:w-44 md:w-60 lg:w-72 pointer-events-none opacity-85">
+              <svg width="100%" height="100%" viewBox="0 0 337 313" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M168.612 80.4367L169.551 80.2062L169.439 79.2461L160.541 2.87324L160.404 1.69278L159.238 1.92585C124.55 8.86343 95.7515 19.2804 72.8748 33.2046C50.4197 46.6784 32.9816 66.8767 20.5446 93.739C8.093 120.138 1.90458 155.166 1.90458 198.752V309.975V311.07H3H143.882H144.977V309.975V179.473V178.378H143.882H96.7659C96.4032 147.871 101.35 125.782 111.402 111.899C121.56 97.872 140.538 87.3321 168.612 80.4367ZM334.705 80.4367L335.653 80.2039L335.53 79.2357L325.891 2.86283L325.744 1.695L324.589 1.92585C289.901 8.86354 261.102 19.2807 238.225 33.2053C215.77 46.6791 198.332 66.8772 185.896 93.7392C173.444 120.139 167.256 155.166 167.256 198.752V309.975V311.07H168.351H309.975H311.07V309.975V179.473V178.378H309.975H262.858C262.496 147.871 267.442 125.782 277.495 111.899C287.653 97.872 306.63 87.3321 334.705 80.4367Z" stroke="#F10000" strokeWidth="2.19084"/>
+              </svg>
             </div>
           </div>
 
-          {/* 2-Column Split: Narrative Text & Candid Portrait */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 items-center">
-            {/* Left Narrative */}
-            <div className="lg:col-span-6 space-y-6 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
-              <p>
-                I’m an independent designer who fell in love with digital craftsmanship, systems architecture, and the raw beauty of Swiss editorial typography.
-              </p>
-              <p>
-                Over the past several years, I have trained over 100 students across 5 vocational bootcamps, shipped high-throughput POS interfaces, and designed AI task copilots that achieve 9.7 NPS scores.
-              </p>
-              <p>
-                I refuse to settle for bland corporate SaaS cards or cookie-cutter templates. Great design commands attention, solves real human friction, and leaves an unmistakable signature.
-              </p>
-            </div>
-
-            {/* Right Photo */}
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden filter grayscale contrast-115 hover:grayscale-0 transition-all duration-500">
+          {/* 1:1 Won J You .road__row: Candid Studio Image & Editorial Bio Narrative */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center">
+            {/* Left Column: Studio Photo */}
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--text-main)]/15 filter grayscale contrast-110 hover:grayscale-0 transition-all duration-500 shadow-md">
                 <img
-                  src="/assets/649f9ef0e7e4dcda62914e1d_alternate_2x.webp"
+                  src="/assets/64a5e5bea4914750bddf9387_www.webp"
                   alt="Hamzah at whiteboard sketching systems"
                   className="w-full h-full object-cover"
                 />
               </div>
+            </div>
+
+            {/* Right Column: Narrative Editorial */}
+            <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
+              <p>
+                I’m an independent product designer and design-to-code sprint specialist who fell in love with digital craftsmanship, systems architecture, and the raw beauty of Swiss editorial typography.
+              </p>
+              <p>
+                My work bridges the dangerous chasm between static Figma mockups and production software. Having built <strong className="text-[var(--text-main)]">MAIOFFICE</strong> (6.1/7 SEQ, 9.7 NPS) and <strong className="text-[var(--text-main)]">LAJU POS</strong>, I focus on turning complex workflows into effortless, tactile experiences.
+              </p>
+              <p>
+                Beyond commercial builds, I lead vocational UI/UX training across 5 bootcamps and government institutes—empowering over 100 young designers to write code, respect typography, and create their own trail.
+              </p>
             </div>
           </div>
         </div>
