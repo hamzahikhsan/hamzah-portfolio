@@ -13,12 +13,12 @@ import { Footer } from "@/components/Footer";
 export default function LifePage() {
   return (
     <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] transition-colors duration-300">
-      {/* 1. HERO (1:1 with Won J You: Z-10 Red SVG MY LIFE, Z-20 Skydiving Cutout) */}
+      {/* 1. HERO (1:1 with Won J You: Z-10 Red SVG MY LIFE, Z-20 Cutout Portrait) */}
       <PageHero
         massiveTitle="MY LIFE"
         leftDescriptors={["Rebel", "Self-Taught", "MVP Builder", "Educator"]}
         missionText="Chronicles of an unconventional designer refusing the corporate agency playbook, building products from first principles."
-        portraitImage="/assets/64aa81360b9982d5e08de2ba_skydiving.webp"
+        portraitImage="/assets/hamzah-casual-alpha.webp"
       />
 
       {/* 2. THE DISCLAIMER / READER'S WARNING BANNER */}

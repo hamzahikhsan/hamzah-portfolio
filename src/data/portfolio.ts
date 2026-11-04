@@ -80,13 +80,41 @@ export const MANIFESTO_DATA: ManifestoItem[] = [
 
 export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   {
+    id: "euphoric-disorder",
+    title: "Euphoric Disorder: Streetwear E-Commerce & Interactive 3D",
+    client: "Euphoric Disorder Brand",
+    category: "Interactive 3D / E-Commerce Platform",
+    year: "2026",
+    summary:
+      "Architected an edgy brutalist editorial fashion storefront featuring real-time 3D product previews, fluid GSAP micro-interactions, and a custom Supabase admin portal for live inventory management.",
+    metrics: ["Sub-second Page Loads", "Three.js WebGL Renders", "100% Mobile Fluidity"],
+    tags: ["Fashion E-Commerce", "Three.js 3D", "Brutalist Editorial", "Supabase"],
+    stack: ["Next.js 16", "TypeScript", "Three.js (@react-three/fiber)", "GSAP", "Lenis", "Supabase"],
+    link: "https://www.euphoricdisorder.com/",
+    linkLabel: "Visit Live Store",
+  },
+  {
+    id: "faza-rent-car",
+    title: "FAZA Rent Car: High-Conversion Fleet Booking Engine",
+    client: "FAZA Trans / Commercial Fleet",
+    category: "Commercial Web Application / Frontend Engineering",
+    year: "2026",
+    summary:
+      "Re-engineered a high-velocity car rental portal with Next.js 16 and React 19. Designed a streamlined 4-step direct WhatsApp reservation pipeline that eliminated checkout drop-offs.",
+    metrics: ["4-Step Instant WhatsApp Booking", "Lighthouse 98 Performance", "Zero Checkout Friction"],
+    tags: ["Fleet Rental", "Direct Booking Engine", "React 19", "Mobile-First UX"],
+    stack: ["Next.js 16", "React 19", "Tailwind CSS v4", "TypeScript", "Vercel"],
+    link: "https://www.rentalmobilcikarang.com/",
+    linkLabel: "Explore Live Platform",
+  },
+  {
     id: "maioffice",
     title: "MAIOFFICE: Autonomous AI Task & Project Scribe",
-    client: "MAIA Digital / Internal Suite",
+    client: "MAIA Digital Network",
     category: "B2B SaaS / Product Design & Frontend",
     year: "2026",
     summary:
-      "Spearheaded end-to-end design and frontend development for an autonomous AI-driven office workflow automation platform. Designed intuitive task orchestrators, conversational widgets, and dense productivity dashboards.",
+      "Spearheaded end-to-end design and frontend development for an autonomous AI office workflow orchestration platform across 6 divisions. Designed dense productivity widgets and verified usability benchmarks.",
     metrics: ["Single Ease Question: 6.1 / 7.0", "User NPS: 9.7 / 10", "MVP Delivery: 14 Days"],
     tags: ["AI SaaS", "Product Architecture", "Design System"],
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Shadcn UI", "Lovable Engine"],
@@ -95,7 +123,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   },
   {
     id: "laju-pos",
-    title: "LAJU POS: Modern Multi-Store Retail Ecosystem",
+    title: "LAJU POS: Modern Multi-Store Retail & F&B Ecosystem",
     client: "LAJU Retail Technologies",
     category: "Enterprise POS / UI/UX & Design Tokens",
     year: "2026",
@@ -109,31 +137,31 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   },
   {
     id: "vendora",
-    title: "Vendora UI Kit: Commercial E-Commerce System",
+    title: "Vendora UI Kit: Commercial E-Commerce Design System",
     client: "Digital Products / Creator Economy",
     category: "Design System / Commercial Product",
     year: "2025 - 2026",
     summary:
       "Crafted a high-converting, 200+ component modular design system published commercially on Gumroad. Adopted by global freelance developers and indie hackers worldwide.",
-    metrics: ["200+ Verified Components", "5.0 ★ Rating", "Global Commercial Sales"],
+    metrics: ["200+ Verified Components", "5.0 ★ Gumroad Rating", "Global Commercial Sales"],
     tags: ["Commercial Asset", "Design Tokens", "Gumroad Best-Seller"],
     stack: ["Figma Variables", "Multi-Theme Tokens", "Vector Kit"],
-    link: "https://anikiisaan.gumroad.com/",
+    link: "https://anikiisaan.gumroad.com/l/gjrfh",
     linkLabel: "Explore Gumroad Store",
   },
   {
-    id: "euphoric",
-    title: "Euphoric Disorder: Brutalist Streetwear Platform",
-    client: "Euphoric Disorder Brand",
-    category: "E-Commerce / Fashion & Editorial",
-    year: "2025",
+    id: "bbpvp-ai-mentorship",
+    title: "AI Creative Design Mentorship & Autonomous Agent Workflows",
+    client: "BBPVP Bekasi (Kemnaker RI) & Bina Insan Berdaya",
+    category: "Vocational Education / AI Curriculum Design",
+    year: "2026",
     summary:
-      "Created an edgy, brutalist editorial online store reflecting underground streetwear culture. Implemented raw typographic grids, lookbook carousels, and minimalist cart checkout flows.",
-    metrics: ["Sub-second Page Loads", "Custom Micro-interactions", "100% Mobile Fluidity"],
-    tags: ["Fashion E-Commerce", "Brutalist Web", "Headless Store"],
-    stack: ["Next.js", "Tailwind CSS", "Shopify API", "Vercel"],
-    link: "https://dribbble.com/hamzah_student",
-    linkLabel: "View Brand Archive",
+      "Authored and led the 88 JP SKKNI-standard vocational training program 'Pembuatan Desain Kreatif dengan AI'. Mentored 2 cohort batches (29 professionals) in 5-slot prompt engineering, Canva MCP, Adobe Creative Suite, and multi-agent AI execution.",
+    metrics: ["88 JP SKKNI Standard", "2 Cohorts / 29 Trainees", "100+ Total Students Mentored"],
+    tags: ["AI Education", "Prompt Engineering", "Vocational Mentorship", "Curriculum"],
+    stack: ["Hermes Agent Harness", "Claude Code CLI", "Adobe Creative Cloud", "Figma"],
+    link: "https://www.linkedin.com/in/hamzah-ikhsan/",
+    linkLabel: "View Mentorship Profile",
   },
 ];
 
@@ -188,7 +216,7 @@ export const METRICS_DATA: MetricItem[] = [
   {
     value: "100+",
     label: "Trainees Mentored",
-    detail: "Conducted intensive UI/UX & Frontend workshops at vocational institutions and BBPVP Kemnaker.",
+    detail: "Conducted intensive UI/UX & AI workshops at vocational institutions, SMK IDN, and BBPVP Kemnaker.",
   },
   {
     value: "6.1 / 7",

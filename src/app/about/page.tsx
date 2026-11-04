@@ -175,6 +175,39 @@ export default function AboutPage() {
               );
             })}
           </div>
+
+          {/* Key Industry Certifications */}
+          <div className="mt-12 p-8 border border-[var(--text-main)]/15 bg-[var(--text-main)]/[0.015]">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#F10000] font-bold mb-6">
+              <span>[ VERIFIED INDUSTRY CREDENTIALS ]</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-6 border border-[var(--text-main)]/15">
+                <span className="text-[10px] font-mono text-[#F10000] uppercase block mb-1">COURSERA // GOOGLE</span>
+                <h4 className="font-['Right_Grotesk',Impact,sans-serif] text-xl font-bold uppercase text-[var(--text-main)] mb-2">
+                  Google UX Design Specialization
+                </h4>
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-3">
+                  Comprehensive 7-course professional certificate covering end-to-end UX research, wireframing, high-fidelity prototypes, and usability testing.
+                </p>
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  CREDENTIAL ID: <code className="text-[var(--text-main)]">6SGA6OKODWIF</code>
+                </span>
+              </div>
+              <div className="p-6 border border-[var(--text-main)]/15">
+                <span className="text-[10px] font-mono text-[#F10000] uppercase block mb-1">SKILVUL TECH // GOLD TIER</span>
+                <h4 className="font-['Right_Grotesk',Impact,sans-serif] text-xl font-bold uppercase text-[var(--text-main)] mb-2">
+                  UI/UX Design Mastery (Gold)
+                </h4>
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-3">
+                  Advanced product interface design, design system token architecture, micro-interactions, and real-world client project execution.
+                </p>
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  CREDENTIAL ID: <code className="text-[var(--text-main)]">juNHbmOfQFyS-0O3PY-FVA</code>
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
