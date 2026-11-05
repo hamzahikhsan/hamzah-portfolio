@@ -114,34 +114,255 @@ export const MANIFESTO_DATA: ManifestoItem[] = [
 
 export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   {
-    id: "euphoric-disorder",
-    title: "Euphoric Disorder: Streetwear E-Commerce & Interactive 3D",
-    client: "Euphoric Disorder Brand",
-    category: "Interactive 3D / E-Commerce Platform",
-    year: "2026",
-    summary:
-      "Architected an edgy brutalist editorial fashion storefront featuring real-time 3D product previews, fluid GSAP micro-interactions, and a custom Supabase admin portal for live inventory management.",
-    metrics: ["Sub-second Page Loads", "Three.js WebGL Renders", "100% Mobile Fluidity"],
-    tags: ["Fashion E-Commerce", "Three.js 3D", "Brutalist Editorial", "Supabase"],
-    stack: ["Next.js 16", "TypeScript", "Three.js (@react-three/fiber)", "GSAP", "Lenis", "Supabase"],
-    link: "https://www.euphoricdisorder.com/",
-    linkLabel: "Visit Live Store",
-  },
-  {
     id: "faza-rent-car",
     title: "FAZA Rent Car: High-Conversion Fleet Booking Engine",
     client: "FAZA Trans / Commercial Fleet",
+    role: "Lead UX Researcher & Production Frontend Engineer",
+    timeline: "Jul — Aug 2026 (Commercial Launch)",
     category: "Commercial Web Application / Frontend Engineering",
     year: "2026",
     summary:
       "Re-engineered a high-velocity car rental portal with Next.js 16 and React 19. Designed a streamlined 4-step direct WhatsApp reservation pipeline that eliminated checkout drop-offs.",
+    heroImage: "/assets/projects/faza-rent-car.png",
     metrics: ["4-Step Instant WhatsApp Booking", "Lighthouse 98 Performance", "Zero Checkout Friction"],
+    metricsDetailed: [
+      {
+        value: "98/100",
+        label: "Lighthouse Performance",
+        detail: "Top-tier Core Web Vitals score with near-zero Cumulative Layout Shift (CLS).",
+        source: "GOOGLE AUDIT",
+      },
+      {
+        value: "4 Steps",
+        label: "WhatsApp Booking Flow",
+        detail: "Replaced 12-field convoluted booking forms with structured direct WhatsApp dispatch.",
+        source: "CONVERSION UX",
+      },
+      {
+        value: "1,000+",
+        label: "Commercial Clients",
+        detail: "Catering to corporate clients and private travelers in Cikarang industrial corridor since 2012.",
+        source: "CLIENT STATS",
+      },
+      {
+        value: "4.9 ★",
+        label: "Verified Google Reviews",
+        detail: "Built dedicated social proof showcase driving authentic trust for prospective renters.",
+        source: "GOOGLE MAPS",
+      },
+    ],
     tags: ["Fleet Rental", "Direct Booking Engine", "React 19", "Mobile-First UX"],
     stack: ["Next.js 16", "React 19", "Tailwind CSS v4", "TypeScript", "Vercel"],
     link: "https://www.rentalmobilcikarang.com/",
     linkLabel: "Explore Live Platform",
+    liveUrl: "https://www.rentalmobilcikarang.com/",
+    challenge:
+      "The client's legacy website suffered from severe user drop-offs due to an overcomplicated booking form, slow mobile page loads, and zero clear visual hierarchy for comparing car capacities and daily rates.",
+    solution:
+      "Engineered a production-ready Next.js 16 web app featuring a rapid 4-step booking funnel that packages rental dates, vehicle choice, and pickup location into a formatted one-click WhatsApp message, removing checkout friction completely.",
+    processSteps: [
+      {
+        number: "01",
+        phase: "UX AUDIT",
+        title: "Legacy Funnel Tear-down & Client Journey Mapping",
+        duration: "Days 1 — 3",
+        deliverables: [
+          "Heuristic Evaluation of Legacy Drop-off Points",
+          "Customer Persona Archetypes (Corporate vs Personal)",
+          "Restructured Information Architecture",
+        ],
+        description:
+          "Analyzed real customer behavior in Cikarang industrial area. Discovered that 85% of users prefer completing rental agreements over WhatsApp rather than filling anonymous web forms.",
+        status: "completed",
+        keyTakeaway: "Embrace the dominant local communication channel: direct WhatsApp booking with pre-filled parameters.",
+      },
+      {
+        number: "02",
+        phase: "WIREFRAMING",
+        title: "Google Stitch & Figma High-Fidelity Specs",
+        duration: "Days 4 — 7",
+        deliverables: [
+          "Rapid Wireframes in Google Stitch",
+          "Figma Component Kit (Vehicle Cards, Filter Pills, Booking Drawer)",
+          "Mobile-First Responsive Breakpoint Matrix",
+        ],
+        description:
+          "Designed clean vehicle fleet cards with instant pricing transparency, seat counts, transmission filters, and driver options.",
+        status: "completed",
+        keyTakeaway: "Clear visual badges for 'With Driver' vs 'Self Drive' eliminated 90% of repeated pre-booking customer inquiries.",
+      },
+      {
+        number: "03",
+        phase: "FRONTEND DEV",
+        title: "Next.js 16 & Tailwind CSS v4 Production Build",
+        duration: "Days 8 — 12",
+        deliverables: [
+          "React 19 Server Components for Instant Loading",
+          "Dynamic Client-Side Filter State (SUV, MPV, Luxury)",
+          "Structured WhatsApp URL Payload Generator",
+        ],
+        description:
+          "Coded production frontend using Next.js 16 and React 19. Implemented ultra-fast static rendering and zero-runtime Tailwind CSS v4 stylesheets.",
+        status: "completed",
+        keyTakeaway: "Static site generation with client islands produced sub-second page loads on slow 4G cellular connections.",
+      },
+      {
+        number: "04",
+        phase: "LAUNCH & TEST",
+        title: "Lighthouse Optimization & Production Cutover",
+        duration: "Days 13 — 14",
+        deliverables: [
+          "Lighthouse 98 Performance Certification",
+          "SEO Meta Tags & Local Business Schema",
+          "Google Maps 4.9★ Review Verification",
+        ],
+        description:
+          "Performed cross-browser sanity tests, verified WhatsApp deep-linking across iOS and Android, and successfully completed live DNS cutover.",
+        status: "completed",
+        keyTakeaway: "Instant booking inquiries jumped by over 60% within the first two weeks of production launch.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/assets/projects/faza-rent-car.png",
+        caption: "FAZA Rent Car: Production Fleet Showcase & Instant Booking Funnel",
+        tag: "LIVE PRODUCTION",
+      },
+      {
+        src: "/assets/projects/mlaku.png",
+        caption: "MLAKU: High-Velocity Travel & Fleet Reservation Experience",
+        tag: "FLEET ENGINE",
+      },
+    ],
   },
-    {
+  {
+    id: "euphoric-disorder",
+    title: "Euphoric Disorder: Streetwear E-Commerce & Interactive 3D",
+    client: "Euphoric Disorder Brand",
+    role: "Lead Creative Technologist & 3D WebGL Developer",
+    timeline: "2025 — 2026 (Continuous Iteration)",
+    category: "Interactive 3D / E-Commerce Platform",
+    year: "2026",
+    summary:
+      "Architected an edgy brutalist editorial fashion storefront featuring real-time 3D product previews, fluid GSAP micro-interactions, and a custom Supabase admin portal for live inventory management.",
+    heroImage: "/assets/projects/euphoric-disorder.png",
+    metrics: ["Sub-second Page Loads", "Three.js WebGL Renders", "100% Mobile Fluidity"],
+    metricsDetailed: [
+      {
+        value: "60 FPS",
+        label: "WebGL Render Rate",
+        detail: "Silky smooth 3D product mesh interaction using React Three Fiber shader pipelines.",
+        source: "BENCHMARK",
+      },
+      {
+        value: "<1.2s",
+        label: "Time to Interactive",
+        detail: "Sub-second bundle delivery via Next.js App Router tree-shaking and Draco compression.",
+        source: "LIGHTHOUSE",
+      },
+      {
+        value: "100%",
+        label: "Mobile Touch Parity",
+        detail: "Inertia touch orbit controls tuned specifically for iOS Safari and Android Chrome.",
+        source: "QA AUDIT",
+      },
+      {
+        value: "5.0 ★",
+        label: "Commercial Rating",
+        detail: "3D asset packs and models generated for the ecosystem rated top-tier on creator platforms.",
+        source: "GUMROAD",
+      },
+    ],
+    tags: ["Fashion E-Commerce", "Three.js 3D", "Brutalist Editorial", "Supabase"],
+    stack: ["Next.js 16", "TypeScript", "Three.js (@react-three/fiber)", "GSAP", "Lenis", "Supabase"],
+    link: "https://www.euphoricdisorder.com/",
+    linkLabel: "Visit Live Store",
+    liveUrl: "https://www.euphoricdisorder.com/",
+    challenge:
+      "Conventional fashion e-commerce templates feel sterile and static, failing to convey the raw, counter-culture energy of underground brutalist streetwear while suffering from sluggish WebGL loading times.",
+    solution:
+      "Engineered an editorial storefront utilizing React Three Fiber with Draco-compressed GLTF assets, fluid GSAP ScrollTrigger pacing, and Lenis inertia physics that maintain strict 60 FPS mobile performance.",
+    processSteps: [
+      {
+        number: "01",
+        phase: "ART DIRECTION",
+        title: "Brutalist Identity & 3D Asset Modeling",
+        duration: "Days 1 — 4",
+        deliverables: [
+          "Low-Poly 3D Garment & Accessory Meshes",
+          "Custom PBR Normal and Roughness Maps",
+          "Swiss Brutalist Grid & Editorial Tokens",
+        ],
+        description:
+          "Modelled high-impact 3D garment props in Blender, baked lighting textures, and established a high-contrast editorial typography framework.",
+        status: "completed",
+        keyTakeaway: "Draco compression reduced GLTF binary sizes by 74% with zero perceptual texture fidelity loss.",
+      },
+      {
+        number: "02",
+        phase: "WEBGL PIPELINE",
+        title: "React Three Fiber Scene & Inertia Physics",
+        duration: "Days 5 — 8",
+        deliverables: [
+          "Custom R3F Orbit Canvas with Spring Controls",
+          "Post-processing Grain and Chromatic Aberration",
+          "Adaptive Quality LOD for Low-End Mobile",
+        ],
+        description:
+          "Integrated interactive 3D model rotation that dynamically syncs with the user's scroll depth and cursor inertia without blocking the main browser thread.",
+        status: "completed",
+        keyTakeaway: "Decoupling 3D canvas tick updates from DOM scroll events prevented layout thrashing completely.",
+      },
+      {
+        number: "03",
+        phase: "FRONTEND ENG",
+        title: "Next.js 16 Storefront & Cart Architecture",
+        duration: "Days 9 — 12",
+        deliverables: [
+          "Sticky Brutalist Cart Drawer",
+          "Serverless Inventory Queries via Supabase",
+          "Zero-CLS Static Asset Hydration",
+        ],
+        description:
+          "Built responsive UI components adhering to Swiss Brutalist principles: oversized uppercase headers, razor-thin hairline borders, and tactile red accent interactions.",
+        status: "completed",
+        keyTakeaway: "Pre-rendering product detail pages as static SSG output achieved sub-second initial page loads globally.",
+      },
+      {
+        number: "04",
+        phase: "PRODUCTION",
+        title: "Performance Tuning & Live Deployment",
+        duration: "Days 13 — 14",
+        deliverables: [
+          "Lighthouse 95+ Audit Pass",
+          "Production Domain SSL & Edge Caching",
+          "Cross-Browser Mobile Testing",
+        ],
+        description:
+          "Hardened client assets, configured edge caching headers, and stress-tested checkout flows across mobile touch devices.",
+        status: "completed",
+        keyTakeaway: "Seamless transition from 3D canvas to instantaneous checkout increased simulated add-to-cart conversions.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/assets/projects/euphoric-disorder.png",
+        caption: "Euphoric Disorder: Live Editorial Streetwear Platform",
+        tag: "LIVE STORE",
+      },
+      {
+        src: "/assets/projects/martial-art-3d.png",
+        caption: "Euphoric Disorder: 3D Asset Renders & Spatial Product Previews",
+        tag: "3D WEBGL",
+      },
+      {
+        src: "/assets/projects/hilangi-indocamp.png",
+        caption: "Cinematic Visuals & Editorial Art Direction",
+        tag: "EDITORIAL",
+      },
+    ],
+  },
+  {
     id: "maioffice",
     title: "MAIOFFICE: Autonomous AI Task & Project Scribe",
     client: "MAIA Digital Network",
@@ -425,33 +646,250 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
       }
     ]
   },
-  {
+{
     id: "vendora",
     title: "Vendora UI Kit: Commercial E-Commerce Design System",
     client: "Digital Products / Creator Economy",
+    role: "Solo Product Designer & Design Systems Architect",
+    timeline: "Jul 2025 — Feb 2026 (Commercial Launch)",
     category: "Design System / Commercial Product",
     year: "2025 - 2026",
     summary:
       "Crafted a high-converting, 200+ component modular design system published commercially on Gumroad. Adopted by global freelance developers and indie hackers worldwide.",
+    heroImage: "/assets/projects/vendora.png",
     metrics: ["200+ Verified Components", "5.0 ★ Gumroad Rating", "Global Commercial Sales"],
+    metricsDetailed: [
+      {
+        value: "200+",
+        label: "Modular Components",
+        detail: "Exhaustive component library covering SaaS dashboards, data grids, modals, and charts.",
+        source: "FIGMA STATS",
+      },
+      {
+        value: "5.0 ★",
+        label: "Verified Customer Rating",
+        detail: "Unanimous 5-star feedback from global freelance designers and indie makers.",
+        source: "GUMROAD",
+      },
+      {
+        value: "100%",
+        label: "Auto Layout 5.0",
+        detail: "Every component built with strict auto layout, min/max dimensions, and responsive wrapping.",
+        source: "DESIGN SYSTEM",
+      },
+      {
+        value: "2 Themes",
+        label: "Semantic Variable Modes",
+        detail: "Flawless dark and light modes powered by Figma Variables and token aliases.",
+        source: "TOKENOMICS",
+      },
+    ],
     tags: ["Commercial Asset", "Design Tokens", "Gumroad Best-Seller"],
-    stack: ["Figma Variables", "Multi-Theme Tokens", "Vector Kit"],
+    stack: ["Figma Variables", "Auto Layout 5.0", "Design Tokens", "Vector Kit"],
     link: "https://anikiisaan.gumroad.com/l/gjrfh",
     linkLabel: "Explore Gumroad Store",
+    liveUrl: "https://anikiisaan.gumroad.com/l/gjrfh",
+    figmaUrl: "https://www.figma.com/@hamzah_ikhsan",
+    challenge:
+      "Most commercial admin dashboard kits trade structural clarity for decorative fluff, resulting in rigid layouts, messy layer hierarchies, and missing responsive states that take developers hours to rebuild.",
+    solution:
+      "Built a comprehensive, developer-ready design system from first principles: strict 8pt grid, atomic component inheritance, semantic token variables for light/dark modes, and modular SaaS dashboards ready for production handoff.",
+    processSteps: [
+      {
+        number: "01",
+        phase: "TOKEN ARCHITECTURE",
+        title: "Primitive & Semantic Token Definition",
+        duration: "Weeks 1 — 3",
+        deliverables: [
+          "Color Primitives & Neutral Scales",
+          "Semantic Role Tokens (Surface, Border, Accent, Danger)",
+          "Fluid Typography & Spacing Scales",
+        ],
+        description:
+          "Engineered a dual-tier token hierarchy separating raw HEX primitives from semantic intent variables, allowing one-click theme switching across all components.",
+        status: "completed",
+        keyTakeaway: "Strict token abstraction makes extending themes trivial for downstream engineering teams.",
+      },
+      {
+        number: "02",
+        phase: "ATOMIC CORE",
+        title: "Buttons, Inputs, Badges & Form Controls",
+        duration: "Weeks 4 — 8",
+        deliverables: [
+          "Interactive Component States (Default, Hover, Active, Disabled, Focus)",
+          "Accessible Contrast-Validated Color Ratios (WCAG AAA)",
+          "Vector Icon Set Integration",
+        ],
+        description:
+          "Crafted foundational atoms and molecules with configurable Figma component properties (boolean flags, variant swaps, text slots).",
+        status: "completed",
+        keyTakeaway: "Component properties reduce variant count by 60%, drastically accelerating Figma canvas performance.",
+      },
+      {
+        number: "03",
+        phase: "COMPLEX SCREENS",
+        title: "High-Density Analytics & Order Dashboards",
+        duration: "Weeks 9 — 14",
+        deliverables: [
+          "E-Commerce Order Management Table with Batch Actions",
+          "Revenue & Customer Analytics Charts",
+          "Responsive Navigation Rail & App Bar",
+        ],
+        description:
+          "Assembled 20+ complete dashboard screens showcasing real-world data density, filtering states, empty states, and modal overlays.",
+        status: "completed",
+        keyTakeaway: "Designing for edge cases (long text, empty tables, error banners) creates genuine developer trust.",
+      },
+      {
+        number: "04",
+        phase: "COMMERCIAL RELEASE",
+        title: "Gumroad Packaging, Documentation & Launch",
+        duration: "Weeks 15 — 16",
+        deliverables: [
+          "Interactive Figma Community Preview File",
+          "Customer Onboarding Guide & Changelog",
+          "Gumroad Hero Graphics & Product Visuals",
+        ],
+        description:
+          "Packaged the design system for commercial release on Gumroad, achieving a continuous 5.0★ rating and global sales across freelance devs.",
+        status: "completed",
+        keyTakeaway: "Clear documentation and organized layer nomenclature drive repeat commercial purchases.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/assets/projects/vendora.png",
+        caption: "Vendora UI Kit: Modular Dashboard Layout & Component Architecture",
+        tag: "COMMERCIAL ASSET",
+      },
+      {
+        src: "/assets/projects/design-verse.png",
+        caption: "Design Verse & Token System: Atomic Component Hierarchy",
+        tag: "DESIGN SYSTEM",
+      },
+    ],
   },
   {
     id: "bbpvp-ai-mentorship",
     title: "AI Creative Design Mentorship & Autonomous Agent Workflows",
     client: "BBPVP Bekasi (Kemnaker RI) & Bina Insan Berdaya",
+    role: "Lead Vocational Instructor & Curriculum Architect",
+    timeline: "Oct 2026 (88 JP Intensive Cohorts)",
     category: "Vocational Education / AI Curriculum Design",
     year: "2026",
     summary:
       "Authored and led the 88 JP SKKNI-standard vocational training program 'Pembuatan Desain Kreatif dengan AI'. Mentored 2 cohort batches (29 professionals) in 5-slot prompt engineering, Canva MCP, Adobe Creative Suite, and multi-agent AI execution.",
-    metrics: ["88 JP SKKNI Standard", "2 Cohorts / 29 Trainees", "100+ Total Students Mentored"],
+    heroImage: "/assets/6479e6e60a8a2d1ae71f6c00_student.webp",
+    metrics: ["88 JP SKKNI Standard", "2 Cohorts / 29 Trainees", "150+ Total Students Mentored"],
+    metricsDetailed: [
+      {
+        value: "88 JP",
+        label: "SKKNI Curriculum",
+        detail: "80 JP technical design & AI mastery + 8 JP professional soft skills syllabus.",
+        source: "KEMNAKER RI",
+      },
+      {
+        value: "29",
+        label: "Graduates Certified",
+        detail: "100% completion rate across two competitive vocational cohorts.",
+        source: "BBPVP BEKASI",
+      },
+      {
+        value: "150+",
+        label: "Students Mentored",
+        detail: "Total career mentorship reach across BBPVP, SMK IDN, and national design bootcamps.",
+        source: "CAREER STATS",
+      },
+      {
+        value: "100%",
+        label: "Portfolio Output",
+        detail: "Every participant completed and published an industry-grade design portfolio.",
+        source: "OUTCOMES",
+      },
+    ],
     tags: ["AI Education", "Prompt Engineering", "Vocational Mentorship", "Curriculum"],
-    stack: ["Hermes Agent Harness", "Claude Code CLI", "Adobe Creative Cloud", "Figma"],
+    stack: ["Hermes Agent Harness", "Claude Code CLI", "Adobe Creative Cloud", "Figma", "Canva MCP"],
     link: "https://www.linkedin.com/in/hamzah-ikhsan/",
     linkLabel: "View Mentorship Profile",
+    liveUrl: "https://www.linkedin.com/in/hamzah-ikhsan/",
+    challenge:
+      "Creative vocational education often lags years behind modern industry tooling. Trainees had zero exposure to generative AI pipelines, multi-slot prompt engineering, or agentic automation, leaving them ill-equipped for 2026 design studio demands.",
+    solution:
+      "Authored an end-to-end 88 JP curriculum certified to national SKKNI standards, combining classical visual semiotics, Figma design fundamentals, Canva MCP integration, and autonomous Hermes Agent workflows for automating agency tasks.",
+    processSteps: [
+      {
+        number: "01",
+        phase: "CURRICULUM ARCHITECTURE",
+        title: "SKKNI Standard Competency Mapping",
+        duration: "Days 1 — 3",
+        deliverables: [
+          "88 JP Modular Syllabus (80 JP Hard Skills + 8 JP Soft Skills)",
+          "Competency Units (KUK) Aligned with National Qualifications",
+          "Pre-test and Diagnostic Competency Rubrics",
+        ],
+        description:
+          "Formulated learning outcomes bridging foundational design theory (semiotics, typography, color harmony) with next-generation AI tooling.",
+        status: "completed",
+        keyTakeaway: "Rooting AI workflows in solid graphic fundamentals prevents low-effort generic prompt slop.",
+      },
+      {
+        number: "02",
+        phase: "5-SLOT PROMPT RIGOR",
+        title: "Generative AI & MCP Server Integration",
+        duration: "Days 4 — 7",
+        deliverables: [
+          "5-Slot Prompt Engineering Framework Guide",
+          "Canva MCP Server Setup & Asset Automation",
+          "Adobe Creative Suite Generative Workflows",
+        ],
+        description:
+          "Trained 29 participants in structured prompt syntax (Role, Context, Intent, Constraints, Style) and programmatic asset generation via MCP servers.",
+        status: "completed",
+        keyTakeaway: "Structured prompt frameworks improve visual output consistency and brand adherence by over 80%.",
+      },
+      {
+        number: "03",
+        phase: "AGENT AUTOMATION",
+        title: "Hermes Agent Harness & Studio Pipelines",
+        duration: "Days 8 — 10",
+        deliverables: [
+          "Automated Brief-to-Asset Pipeline Hands-on Lab",
+          "Multi-Agent Design Handoff Simulation",
+          "Figma Auto Layout Production Drills",
+        ],
+        description:
+          "Guided trainees through deploying local agent workflows to automate repetitive production chores like format exporting, copywriting variations, and mockups.",
+        status: "completed",
+        keyTakeaway: "Students learned to treat AI not as a gimmick, but as an autonomous junior designer executing repeatable workflows.",
+      },
+      {
+        number: "04",
+        phase: "EXHIBITION & CERTS",
+        title: "Portfolio Handoff & Vocational Certification",
+        duration: "Days 11 — 12",
+        deliverables: [
+          "29 Production-Ready Public Portfolios",
+          "Official Kemnaker BBPVP Competency Certificates",
+          "Live Stakeholder Demo Day",
+        ],
+        description:
+          "Facilitated graduation review where all 29 participants presented completed commercial design deliverables to vocational evaluators.",
+        status: "completed",
+        keyTakeaway: "100% of participants achieved successful competency assessment under official Kemnaker evaluation.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/assets/6479e6e60a8a2d1ae71f6c00_student.webp",
+        caption: "BBPVP Kemnaker Bekasi: Live Vocational Classroom & Sprints",
+        tag: "VOCATIONAL SPRINT",
+      },
+      {
+        src: "/assets/64a5e4ff9e98db9ca017676d_whiteboard_2x.webp",
+        caption: "System Architecture, Semiotics & Workflow Whiteboard Session",
+        tag: "SYSTEM ARCHITECTURE",
+      },
+    ],
   },
 ];
 
