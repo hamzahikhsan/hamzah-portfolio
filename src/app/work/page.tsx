@@ -5,6 +5,7 @@ import { PageHero } from "@/components/PageHero";
 import { CaseStudies } from "@/components/CaseStudies";
 import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
+import InfiniteProjectGallery from "@/components/gallery/InfiniteProjectGallery";
 import { Terminal, Layers, Sparkles, ArrowDownRight } from "lucide-react";
 
 const SERVICES = [
@@ -158,6 +159,13 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
+
+      <InfiniteProjectGallery
+        variant="catalog"
+        index="02"
+        title="INTERACTIVE WORK INGRESS"
+        subtitle="FLAGSHIP INTERFACES FLOATING IN 3D. CLICK AN IMAGE TO FOCUS, THEN JUMP INTO THE CASE STUDY."
+      />
 
       {/* Selected Works Component */}
       <CaseStudies />

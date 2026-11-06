@@ -8,6 +8,7 @@ import { PathSection } from "@/components/PathSection";
 import { Manifesto } from "@/components/Manifesto";
 import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
+import InfiniteProjectGallery from "@/components/gallery/InfiniteProjectGallery";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
@@ -219,6 +220,14 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 7b. VISUAL ARCHIVE (Infinite 3D Gallery) */}
+      <InfiniteProjectGallery
+        variant="ambient"
+        index="04"
+        title="THE VISUAL ARCHIVE"
+        subtitle="DRIFT THROUGH RAW ARTIFACTS — UI SCREENS, 3D RENDERS, BRAND WORK. ENDLESS FIELD, REAL PROJECTS."
+      />
 
       {/* 8. NEXT CHAPTER CTA (Huge NEXT / CHAPTER with red flood hover) */}
       <NextChapter
