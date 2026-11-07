@@ -18,7 +18,8 @@ export default function LifePage() {
         massiveTitle="MY LIFE"
         leftDescriptors={["Rebel", "Self-Taught", "MVP Builder", "Educator"]}
         missionText="Chronicles of an unconventional designer refusing the corporate agency playbook, building products from first principles."
-        portraitImage="/assets/hamzah-casual-alpha.webp"
+        portraitImage="/assets/hamzah-casual-crop.webp"
+        revealImage="/assets/hamzah-formal-crop.webp"
       />
 
       {/* 2. THE DISCLAIMER / READER'S WARNING BANNER */}

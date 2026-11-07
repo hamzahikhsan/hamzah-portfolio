@@ -1,8 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { InteractivePortrait } from "@/components/motion/InteractivePortrait";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 interface PageHeroProps {
   leftDescriptors?: string[];
@@ -21,39 +24,108 @@ export const PageHero: React.FC<PageHeroProps> = ({
   revealImage,
   minHeight = "100svh",
 }) => {
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const heroTopRef = useRef<HTMLDivElement>(null);
+  const heroPortraitRef = useRef<HTMLDivElement>(null);
+  const heroSvgRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const section = heroSectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      // 1. Top descriptors fast parallax upward
+      if (heroTopRef.current) {
+        gsap.to(heroTopRef.current, {
+          yPercent: -35,
+          opacity: 0.4,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+
+      // 2. Portrait counter-speed & subtle scale-down
+      if (heroPortraitRef.current) {
+        gsap.to(heroPortraitRef.current, {
+          yPercent: 14,
+          scale: 0.94,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+
+      // 3. Giant SVG Nameplate slow scrub
+      if (heroSvgRef.current) {
+        gsap.to(heroSvgRef.current, {
+          yPercent: -18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={heroSectionRef}
       className="relative w-full overflow-hidden select-none bg-[var(--bg-canvas)] transition-colors duration-300"
       style={{ minHeight }}
     >
       {/* Z-30: Top row — role descriptors (left) + mission (right) */}
-      <div className="relative z-30 max-w-[1720px] mx-auto w-full px-6 sm:px-12 pt-24 sm:pt-28 flex flex-col md:flex-row justify-between items-start gap-6 pointer-events-none">
+      <div
+        ref={heroTopRef}
+        className="relative z-30 max-w-[1720px] mx-auto w-full px-6 sm:px-12 pt-24 sm:pt-28 flex flex-col md:flex-row justify-between items-start gap-6 pointer-events-none will-change-transform"
+      >
         <div className="pointer-events-auto">
-          <div
-            className="font-bold uppercase text-[var(--text-main)] leading-[1.05]"
-            style={{ fontSize: "clamp(18px, 2.4vw, 42px)", letterSpacing: "-0.01em" }}
-          >
-            {leftDescriptors.map((desc, idx) => (
-              <div key={idx}>{desc}</div>
-            ))}
-          </div>
+          <Magnetic strength={0.3} radius={70}>
+            <div
+              className="font-bold uppercase text-[var(--text-main)] leading-[1.05] cursor-default"
+              style={{ fontSize: "clamp(18px, 2.4vw, 42px)", letterSpacing: "-0.01em" }}
+            >
+              {leftDescriptors.map((desc, idx) => (
+                <div key={idx}>{desc}</div>
+              ))}
+            </div>
+          </Magnetic>
         </div>
         <div
           className="pointer-events-auto md:text-right"
           style={{ maxWidth: "clamp(200px, 24vw, 420px)" }}
         >
-          <p
-            className="font-normal text-[var(--text-main)] leading-snug opacity-90"
-            style={{ fontSize: "clamp(13px, 1.35vw, 22px)" }}
-          >
-            {missionText}
-          </p>
+          <Magnetic strength={0.2} radius={60}>
+            <p
+              className="font-normal text-[var(--text-main)] leading-snug opacity-90 cursor-default"
+              style={{ fontSize: "clamp(13px, 1.35vw, 22px)" }}
+            >
+              {missionText}
+            </p>
+          </Magnetic>
         </div>
       </div>
 
       {/* Z-20: Portrait graphic layer — center bottom-aligned */}
       <div
-        className="absolute inset-x-0 bottom-0 z-20 flex justify-center items-end pointer-events-none"
+        ref={heroPortraitRef}
+        className="absolute inset-x-0 bottom-0 z-20 flex justify-center items-end pointer-events-none will-change-transform"
         style={{ top: 0 }}
       >
         <div
@@ -86,7 +158,8 @@ export const PageHero: React.FC<PageHeroProps> = ({
 
       {/* Z-10: Giant red SVG display text — BEHIND portrait */}
       <div
-        className="absolute inset-x-0 z-10 pointer-events-none"
+        ref={heroSvgRef}
+        className="absolute inset-x-0 z-10 pointer-events-none will-change-transform"
         style={{ bottom: "-0.06em" }}
       >
         <svg
