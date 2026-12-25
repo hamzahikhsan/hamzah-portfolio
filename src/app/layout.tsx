@@ -9,25 +9,46 @@ import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hamzahikhsan.my.id"),
-  title: "Hamzah Ikhsan — Rebel • Disruptor • Product Designer",
+  title: {
+    default: "Hamzah Ikhsan — Rebel • Disruptor • Product Designer",
+    template: "%s — Hamzah Ikhsan",
+  },
   description:
-    "My passion is creating meaningful products for the world that solves real problems, delights users and exceeds expectations.",
+    "Portfolio of Hamzah Ikhsan, Product Designer & Design-to-Code Engineer in Indonesia shipping Next.js MVPs, Figma systems, and 3D web experiences.",
   keywords: [
     "Hamzah Ikhsan",
     "Product Designer",
     "Design-to-Code",
     "MVP Engineer",
-    "Won J You",
-    "Swiss Brutalism",
-    "Next.js 16",
+    "UI/UX Designer Indonesia",
+    "Design Systems",
+    "Next.js",
   ],
-  authors: [{ name: "Hamzah Ikhsan" }],
+  authors: [{ name: "Hamzah Ikhsan", url: "https://hamzahikhsan.my.id/" }],
+  creator: "Hamzah Ikhsan",
   openGraph: {
+    siteName: "Hamzah Ikhsan",
     title: "Hamzah Ikhsan — Rebel • Disruptor • Product Designer",
     description:
-      "My passion is creating meaningful products for the world that solves real problems, delights users and exceeds expectations.",
+      "Portfolio of Hamzah Ikhsan, Product Designer & Design-to-Code Engineer in Indonesia shipping Next.js MVPs, Figma systems, and 3D web experiences.",
+    url: "https://hamzahikhsan.my.id/",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/assets/editorial/hamzah-life-capsule.webp",
+        width: 1280,
+        height: 720,
+        alt: "Hamzah Ikhsan — Product Designer and Design-to-Code Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hamzah Ikhsan — Rebel • Disruptor • Product Designer",
+    description:
+      "Portfolio of Hamzah Ikhsan, Product Designer & Design-to-Code Engineer in Indonesia shipping Next.js MVPs, Figma systems, and 3D web experiences.",
+    images: ["/assets/editorial/hamzah-life-capsule.webp"],
   },
 };
 

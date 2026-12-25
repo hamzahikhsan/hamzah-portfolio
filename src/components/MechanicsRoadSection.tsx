@@ -29,28 +29,31 @@ export const MechanicsRoadSection: React.FC = () => {
           {/* Left: Giant Motorcycle Visual with 3D Tilt */}
           <div className="lg:col-span-7">
             <TiltCard maxTilt={4}>
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--text-main)]/15 bg-black/60 shadow-2xl group">
+              <div
+                data-cursor="VIEW"
+                className="relative aspect-[4/5] sm:aspect-[16/10] w-full overflow-hidden border border-[var(--text-main)]/15 bg-black/60 shadow-2xl group"
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/assets/64a774cd6359407b8e551ba2_motorcycle_2x.webp"
-                  alt="Brutalist motorcycle mechanical frame"
+                  src="/assets/editorial/hamzah-motorcycle-craft.webp"
+                  alt="Motorcycle rider on the road in high-contrast editorial framing"
                   className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                 />
 
                 {/* Technical HUD Overlay on Hover */}
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-white/90">
                   <span className="bg-black/70 px-2.5 py-1 border border-white/20">
-                    ENGINE: TWIN-CYLINDER 4-STROKE
+                    RIDE // DIRECT FEEDBACK
                   </span>
                   <span className="text-[#F10000] font-bold bg-black/70 px-2 py-1">
-                    CHASSIS // GEOMETRY
+                    OPEN ROAD // FOCUS
                   </span>
                 </div>
               </div>
             </TiltCard>
 
             <div className="flex items-center justify-between mt-4 text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
-              <span>FIG 01. MECHANICAL RIGIDITY</span>
+              <span>FIG 01. MACHINE &amp; RIDER</span>
               <span className="text-[#F10000]">HIGHWAY MEDITATION // BOGOR</span>
             </div>
           </div>

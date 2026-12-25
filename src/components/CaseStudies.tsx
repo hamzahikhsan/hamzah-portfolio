@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { TransitionLink } from "@/components/motion";
 import { CASE_STUDIES_DATA } from "../data/portfolio";
 import { ExternalLink, CheckCircle2, Tag, ArrowUpRight } from "lucide-react";
 
@@ -58,7 +58,11 @@ export const CaseStudies: React.FC = () => {
               {/* Visual Preview Banner */}
               {project.heroImage && (
                 <div className="my-6 border border-[var(--text-main)]/15 overflow-hidden group bg-[#0A0A0A]">
-                  <Link href={`/work/${project.id}`} className="block relative aspect-[21/9] sm:aspect-[24/9] w-full overflow-hidden">
+                  <TransitionLink
+                    href={`/work/${project.id}/`}
+                    data-cursor="VIEW"
+                    className="block relative aspect-[21/9] sm:aspect-[24/9] w-full overflow-hidden"
+                  >
                     <Image
                       src={project.heroImage}
                       alt={project.title}
@@ -74,7 +78,7 @@ export const CaseStudies: React.FC = () => {
                       <span>READ FULL CASE STUDY</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
-                  </Link>
+                  </TransitionLink>
                 </div>
               )}
 
@@ -84,9 +88,13 @@ export const CaseStudies: React.FC = () => {
                 <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                   <div>
                     <h3 className="text-2xl sm:text-4xl font-bold uppercase text-[var(--text-main)] tracking-tight mb-3 leading-tight">
-                      <Link href={`/work/${project.id}`} className="hover:text-[#F10000] transition-colors">
+                      <TransitionLink
+                        href={`/work/${project.id}/`}
+                        data-cursor="VIEW"
+                        className="hover:text-[#F10000] transition-colors"
+                      >
                         {project.title}
-                      </Link>
+                      </TransitionLink>
                     </h3>
                     <p className="text-sm text-[#F10000] font-mono uppercase tracking-wider mb-4">
                       {project.category}
@@ -111,18 +119,20 @@ export const CaseStudies: React.FC = () => {
 
                   {/* Action Link Buttons */}
                   <div className="pt-4 flex flex-wrap items-center gap-3">
-                    <Link
-                      href={`/work/${project.id}`}
+                    <TransitionLink
+                      href={`/work/${project.id}/`}
+                      data-cursor="VIEW"
                       className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#F10000] text-white text-xs uppercase tracking-wider font-bold hover:bg-black hover:text-white border border-[#F10000] transition-colors shadow-sm"
                     >
                       <span>VIEW CASE STUDY &amp; PROGRESS</span>
                       <ArrowUpRight className="w-4 h-4" />
-                    </Link>
+                    </TransitionLink>
                     {project.link && (
                       <a
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-cursor="OPEN"
                         className="inline-flex items-center gap-2 px-5 py-3.5 border border-[var(--text-main)]/30 text-[var(--text-main)] text-xs uppercase tracking-wider font-semibold hover:border-[#F10000] hover:text-[#F10000] transition-colors"
                       >
                         <span>{project.linkLabel || "Live Platform"}</span>

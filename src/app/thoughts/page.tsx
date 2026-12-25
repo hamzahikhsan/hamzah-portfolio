@@ -1,10 +1,33 @@
-"use client";
-
+import type { Metadata } from "next";
 import React from "react";
 import { PageHero } from "@/components/PageHero";
 import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
-import { ArrowUpRight, Clock, Tag } from "lucide-react";
+import { Clock, Tag } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: { absolute: "Thoughts & Essays — Hamzah Ikhsan" },
+  description:
+    "Essays by Hamzah Ikhsan on 10-day MVP sprints, hybrid design-to-code workflows, MAIOFFICE usability testing, and teaching 100+ vocational students.",
+  alternates: {
+    canonical: "https://hamzahikhsan.my.id/thoughts/",
+  },
+  openGraph: {
+    title: "Thoughts & Essays — Hamzah Ikhsan",
+    description:
+      "Essays by Hamzah Ikhsan on 10-day MVP sprints, hybrid design-to-code workflows, MAIOFFICE usability testing, and teaching 100+ vocational students.",
+    url: "https://hamzahikhsan.my.id/thoughts/",
+    type: "website",
+    images: [{ url: "/assets/editorial/hamzah-mentoring-whiteboard.webp", width: 1200, height: 900 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thoughts & Essays — Hamzah Ikhsan",
+    description:
+      "Essays by Hamzah Ikhsan on 10-day MVP sprints, hybrid design-to-code workflows, MAIOFFICE usability testing, and teaching 100+ vocational students.",
+    images: ["/assets/editorial/hamzah-mentoring-whiteboard.webp"],
+  },
+};
 
 const ESSAYS = [
   {
@@ -14,7 +37,7 @@ const ESSAYS = [
     readTime: "5 min read",
     category: "Architecture & Velocity",
     excerpt:
-      "Most software projects do not fail because of bad code; they fail because of delayed feedback loops. When product teams spend 6 months in committee meetings before shipping a single button, market reality moves on. Discover how unifying Figma tokens with Next.js 16 allows teams to launch production-grade MVPs in 10 days.",
+      "Most software projects do not fail because of bad code; they fail because of delayed feedback loops. When product teams spend 6 months in committee meetings before shipping a single button, market reality moves on. How unifying Figma tokens with Next.js 16 ships production-ready MVPs in 10 days.",
     tags: ["MVP Sprint", "Velocity", "Next.js 16"],
   },
   {
@@ -34,7 +57,7 @@ const ESSAYS = [
     readTime: "6 min read",
     category: "Case Study & UX Research",
     excerpt:
-      "An in-depth breakdown of how we architected the user interface for MAIOFFICE, an autonomous AI project scribe. We replaced clunky multi-step modal dialogues with contextual canvas drawers, leading to an unprecedented 6.1 out of 7.0 Single Ease Question score across enterprise beta users.",
+      "An in-depth breakdown of how we architected the user interface for MAIOFFICE, an autonomous AI project scribe. We replaced clunky multi-step modal dialogues with contextual canvas drawers, achieving a 6.1 out of 7.0 Single Ease Question score across enterprise beta users.",
     tags: ["MAIOFFICE", "UX Research", "Usability Benchmarks"],
   },
   {
@@ -65,18 +88,18 @@ export default function ThoughtsPage() {
       <section className="px-6 sm:px-12 py-16 sm:py-24 border-b border-[var(--text-main)]/15">
         <div className="max-w-[1920px] mx-auto">
           <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[#F10000] font-bold mb-6">
-            <span>[ CHAPTER 03 / EDITORIAL ESSAYS ]</span>
+            <span>[ CHAPTER 04 / EDITORIAL ESSAYS ]</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
-              <h1 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.9]">
+              <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.9]">
                 <span className="text-[var(--text-main)]">WRITING TO </span>
                 <br />
                 <span className="stroke">TASTE LIFE </span>
                 <br />
                 <span className="text-[#F10000]">TWICE.</span>
-              </h1>
+              </h2>
               <p className="mt-8 text-xl sm:text-2xl text-[var(--text-muted)] italic font-light leading-relaxed max-w-2xl">
                 &ldquo;We write to taste life twice, in the moment and in retrospect. These essays document the frictions, breakthroughs, and principles of modern digital craft.&rdquo;
               </p>
@@ -141,9 +164,9 @@ export default function ThoughtsPage() {
                     ))}
                   </div>
 
-                  <span className="inline-flex items-center gap-2 text-xs uppercase font-bold text-[var(--text-main)] group-hover:text-[#F10000] transition-colors">
-                    <span>READ ESSAY</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                  <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
+                    <span className="w-1.5 h-1.5 bg-[#F10000]" aria-hidden="true" />
+                    <span>EDITORIAL NOTE // SUMMARY</span>
                   </span>
                 </div>
               </article>
@@ -154,8 +177,8 @@ export default function ThoughtsPage() {
 
       {/* Next Chapter CTA: CONTACT */}
       <NextChapter
-        href="/contact"
-        chapterNumber="04"
+        href="/contact/"
+        chapterNumber="05"
         chapterTitle="INITIATE CONTACT"
         summary="Ready to build? Lock in your sprint slot or schedule an architectural consultation."
       />

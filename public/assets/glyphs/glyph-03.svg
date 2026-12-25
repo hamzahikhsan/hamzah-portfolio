@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Speak the truth">
+  <title>03 — Speak the truth</title>
+  <style>
+    .g-s { stroke: var(--glyph-ink, var(--text-main, #767676)); }
+    .g-a { fill: #F10000; }
+  </style>
+  <!-- Brutalist geometric emitter -->
+  <rect class="g-s" x="8" y="24" width="10" height="16" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/>
+  <polygon class="g-s" points="18,24 38,12 38,52 18,40" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/>
+  <path class="g-s" d="M12 40L16 54H22L18 40" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Outer directional signal rays -->
+  <path class="g-s" d="M44 20L56 14M44 44L56 50" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <!-- Focal unfiltered direct truth beam -->
+  <rect class="g-a" x="44" y="29" width="14" height="6" fill="#F10000"/>
+</svg>

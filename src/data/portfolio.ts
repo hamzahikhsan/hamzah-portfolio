@@ -32,6 +32,8 @@ export interface GalleryItemData {
 export interface CaseStudyItem {
   id: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   client: string;
   role?: string;
   timeline?: string;
@@ -73,7 +75,7 @@ export const MANIFESTO_DATA: ManifestoItem[] = [
     tag: "VELOCITY",
     title: "Speed as an Architectural Feature",
     description:
-      "We ship from verified Figma wireframes to production-grade Next.js code within 10-day sprints, replacing months of committee stagnation with immediate market validation.",
+      "I ship from verified Figma wireframes to production-grade Next.js code within 10-day sprints, replacing months of committee stagnation with immediate market validation.",
   },
   {
     number: "02",
@@ -87,7 +89,7 @@ export const MANIFESTO_DATA: ManifestoItem[] = [
     tag: "AESTHETICS",
     title: "Brutalist Editorial Hierarchy",
     description:
-      "Zero fluff, zero generic AI placeholders. We leverage tight Swiss typography, hairline geometric grids, and high-contrast editorial rhythm that demands attention and builds authority.",
+      "Zero fluff, zero generic AI placeholders. I use tight Swiss typography, hairline geometric grids, and high-contrast editorial rhythm that demands attention and builds authority.",
   },
   {
     number: "04",
@@ -101,7 +103,7 @@ export const MANIFESTO_DATA: ManifestoItem[] = [
     tag: "ORIGINALITY",
     title: "Anti-Cookie-Cutter Philosophy",
     description:
-      "We refuse homogenous SaaS UI templates. Each digital identity is crafted with distinctive signature accents, bespoke interactions, and bespoke visual DNA.",
+      "I refuse homogenous SaaS UI templates. Each digital identity is crafted with distinctive signature accents, custom interactions, and a clear visual identity.",
   },
   {
     number: "06",
@@ -116,6 +118,9 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   {
     id: "faza-rent-car",
     title: "FAZA Rent Car: High-Conversion Fleet Booking Engine",
+    seoTitle: "FAZA Rent Car Case Study",
+    seoDescription:
+      "Next.js 16 and React 19 fleet booking redesign for FAZA Rent Car with a 4-step WhatsApp reservation funnel and 98 Lighthouse performance score.",
     client: "FAZA Trans / Commercial Fleet",
     role: "Lead UX Researcher & Production Frontend Engineer",
     timeline: "Jul — Aug 2026 (Commercial Launch)",
@@ -238,6 +243,9 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   {
     id: "euphoric-disorder",
     title: "Euphoric Disorder: Streetwear E-Commerce & Interactive 3D",
+    seoTitle: "Euphoric Disorder Case Study",
+    seoDescription:
+      "Brutalist streetwear e-commerce platform for Euphoric Disorder built with Next.js 16, Three.js interactive 3D previews, GSAP motion, and Supabase.",
     client: "Euphoric Disorder Brand",
     role: "Lead Creative Technologist & 3D WebGL Developer",
     timeline: "2025 — 2026 (Continuous Iteration)",
@@ -294,7 +302,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
           "Swiss Brutalist Grid & Editorial Tokens",
         ],
         description:
-          "Modelled high-impact 3D garment props in Blender, baked lighting textures, and established a high-contrast editorial typography framework.",
+          "Modeled high-impact 3D garment props in Blender, baked lighting textures, and established a high-contrast editorial typography framework.",
         status: "completed",
         keyTakeaway: "Draco compression reduced GLTF binary sizes by 74% with zero perceptual texture fidelity loss.",
       },
@@ -365,9 +373,12 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   {
     id: "maioffice",
     title: "MAIOFFICE: Autonomous AI Task & Project Scribe",
+    seoTitle: "MAIOFFICE Case Study",
+    seoDescription:
+      "End-to-end UX design and frontend build for MAIOFFICE, an AI task scribe across 6 divisions at MAIA Digital scoring 6.1/7 SEQ and 9.7/10 NPS.",
     client: "MAIA Digital Network",
     role: "Lead End-to-End UI/UX Designer & Prototyper",
-    timeline: "Jan — Mei 2026 (Internal Internship)",
+    timeline: "Jan — May 2026 (Internal Internship)",
     category: "B2B SaaS / Product Design & Frontend",
     year: "2026",
     summary:
@@ -507,6 +518,9 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     {
     id: "laju-pos",
     title: "LAJU POS: Modern Multi-Store Retail & F&B Ecosystem",
+    seoTitle: "LAJU POS Case Study",
+    seoDescription:
+      "Offline-first retail and F&B POS interface designed in a 7-day sprint with 140+ Auto Layout components, Figma Dev Mode tokens, and split-bill UX.",
     client: "LAJU Retail Technologies",
     role: "Lead UI/UX Designer & Design System Architect",
     timeline: "7-Day Sprint (MAIA Selection Challenge)",
@@ -532,7 +546,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
       {
         value: "5",
         label: "Competitors Audited",
-        detail: "Comprehensive tear-down against Moka POS, Pawoon, Olsera, Majoo, and Square.",
+        detail: "Side-by-side teardown of Moka POS, Pawoon, Olsera, Majoo, and Square.",
         source: "MARKET AUDIT"
       },
       {
@@ -544,8 +558,8 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     ],
     tags: ["POS System", "F&B / Retail", "Mobile & Tablet", "Design System"],
     stack: ["Figma Design Tokens", "Auto Layout 5.0", "Component Architecture", "Figtree Typography"],
-    link: "https://dribbble.com/shots/25558220-landing-page-of-HandCook-recipe-sharing-website",
-    linkLabel: "View Design Case Study",
+    link: "https://www.figma.com/design/9FvRPh08qGO1wSSQjE06eZ/LAJU---F-B-POS-APP---DASHBOARD?node-id=9822-155296",
+    linkLabel: "View Figma Case Study",
     figmaUrl: "https://www.figma.com/design/9FvRPh08qGO1wSSQjE06eZ/LAJU---F-B-POS-APP---DASHBOARD?node-id=9822-155296",
     challenge:
       "Cashiers in peak-hour F&B environments lose up to 18 seconds per transaction due to nested menu hierarchies, complex split-bill dialogs, and laggy touchscreen keyboards. Existing solutions failed to work when internet connectivity dropped.",
@@ -649,6 +663,9 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
 {
     id: "vendora",
     title: "Vendora UI Kit: Commercial E-Commerce Design System",
+    seoTitle: "Vendora UI Kit Case Study",
+    seoDescription:
+      "Commercial e-commerce admin design system by Hamzah Ikhsan featuring 200+ modular Figma components, dual-theme variables, and a 5.0 Gumroad rating.",
     client: "Digital Products / Creator Economy",
     role: "Solo Product Designer & Design Systems Architect",
     timeline: "Jul 2025 — Feb 2026 (Commercial Launch)",
@@ -693,7 +710,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     challenge:
       "Most commercial admin dashboard kits trade structural clarity for decorative fluff, resulting in rigid layouts, messy layer hierarchies, and missing responsive states that take developers hours to rebuild.",
     solution:
-      "Built a comprehensive, developer-ready design system from first principles: strict 8pt grid, atomic component inheritance, semantic token variables for light/dark modes, and modular SaaS dashboards ready for production handoff.",
+      "Built a modular, developer-ready design system from first principles: strict 8pt grid, atomic component inheritance, semantic token variables for light/dark modes, and modular SaaS dashboards ready for production handoff.",
     processSteps: [
       {
         number: "01",
@@ -772,6 +789,9 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   {
     id: "bbpvp-ai-mentorship",
     title: "AI Creative Design Mentorship & Autonomous Agent Workflows",
+    seoTitle: "BBPVP AI Mentorship Case Study",
+    seoDescription:
+      "88 JP SKKNI-standard AI creative design curriculum led by Hamzah Ikhsan at BBPVP Bekasi for 29 trainees, part of 100+ mentored vocational students.",
     client: "BBPVP Bekasi (Kemnaker RI) & Bina Insan Berdaya",
     role: "Lead Vocational Instructor & Curriculum Architect",
     timeline: "Oct 2026 (88 JP Intensive Cohorts)",
@@ -779,8 +799,8 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     year: "2026",
     summary:
       "Authored and led the 88 JP SKKNI-standard vocational training program 'Pembuatan Desain Kreatif dengan AI'. Mentored 2 cohort batches (29 professionals) in 5-slot prompt engineering, Canva MCP, Adobe Creative Suite, and multi-agent AI execution.",
-    heroImage: "/assets/6479e6e60a8a2d1ae71f6c00_student.webp",
-    metrics: ["88 JP SKKNI Standard", "2 Cohorts / 29 Trainees", "150+ Total Students Mentored"],
+    heroImage: "/assets/editorial/hamzah-vocational-class.webp",
+    metrics: ["88 JP SKKNI Standard", "2 Cohorts / 29 Trainees", "100+ Total Students Mentored"],
     metricsDetailed: [
       {
         value: "88 JP",
@@ -795,7 +815,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
         source: "BBPVP BEKASI",
       },
       {
-        value: "150+",
+        value: "100+",
         label: "Students Mentored",
         detail: "Total career mentorship reach across BBPVP, SMK IDN, and national design bootcamps.",
         source: "CAREER STATS",
@@ -880,14 +900,14 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     ],
     gallery: [
       {
-        src: "/assets/6479e6e60a8a2d1ae71f6c00_student.webp",
-        caption: "BBPVP Kemnaker Bekasi: Live Vocational Classroom & Sprints",
-        tag: "VOCATIONAL SPRINT",
+        src: "/assets/editorial/hamzah-vocational-class.webp",
+        caption: "BBPVP Bekasi AI Design Program — Conceptual Studio Classroom Plate",
+        tag: "CONCEPTUAL PLATE",
       },
       {
-        src: "/assets/64a5e4ff9e98db9ca017676d_whiteboard_2x.webp",
-        caption: "System Architecture, Semiotics & Workflow Whiteboard Session",
-        tag: "SYSTEM ARCHITECTURE",
+        src: "/assets/editorial/hamzah-mentoring-whiteboard.webp",
+        caption: "Wireframe & Design System Planning Board — Conceptual Studio Plate",
+        tag: "CONCEPTUAL PLATE",
       },
     ],
   },

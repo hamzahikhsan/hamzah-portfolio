@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { TransitionLink } from "@/components/motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Menu, X } from "lucide-react";
 
@@ -12,16 +12,16 @@ export const Navbar: React.FC = () => {
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // 1:1 Won J You:
+  // Navigation structure:
   // Homepage (/) is accessed via the Brand Monogram on the left.
-  // The nav items are dedicated sub-pages: Life (/life), Loves (/loves), etc.
+  // The nav items are dedicated sub-pages: Life (/life/), Loves (/loves/), etc.
   // None are highlighted by default on homepage.
   const navLinks = [
-    { href: "/life", label: "Life" },
-    { href: "/loves", label: "Loves" },
-    { href: "/work", label: "Works" },
-    { href: "/thoughts", label: "Thoughts" },
-    { href: "/contact", label: "Contact" },
+    { href: "/life/", label: "Life" },
+    { href: "/loves/", label: "Loves" },
+    { href: "/work/", label: "Works" },
+    { href: "/thoughts/", label: "Thoughts" },
+    { href: "/contact/", label: "Contact" },
   ];
 
   return (
@@ -29,8 +29,9 @@ export const Navbar: React.FC = () => {
       <div className="max-w-[1720px] mx-auto px-6 sm:px-12 py-5 sm:py-6 flex items-center justify-between">
         {/* Brand Monogram Mark (Left) — click always returns to Home (/) */}
         <div className="pointer-events-auto">
-          <Link
+          <TransitionLink
             href="/"
+            data-cursor="OPEN"
             data-cursor-hover="true"
             data-cursor-text="HOME"
             className="group block"
@@ -48,7 +49,7 @@ export const Navbar: React.FC = () => {
               <rect x="2" y="2" width="36" height="36" stroke="currentColor" strokeWidth="1.5" />
               <path d="M12 10V30M28 10V30M12 20H28" stroke="currentColor" strokeWidth="1.5" />
             </svg>
-          </Link>
+          </TransitionLink>
         </div>
 
         {/* Desktop Navigation Links with Sliding Pill Chip (Center) */}
@@ -58,17 +59,19 @@ export const Navbar: React.FC = () => {
         >
           {navLinks.map((link) => {
             // Only active on exact route match; homepage (/) has no active item
+            const normalizedPath = pathname?.endsWith("/") ? pathname : `${pathname}/`;
             const isActive =
-              pathname === link.href ||
-              (link.href !== "/" && pathname?.startsWith(link.href + "/"));
+              normalizedPath === link.href ||
+              (link.href !== "/" && normalizedPath?.startsWith(link.href));
 
             const isHighlighted = hoveredPath ? hoveredPath === link.href : isActive;
 
             return (
-              <Link
+              <TransitionLink
                 key={link.label}
                 href={link.href}
                 onMouseEnter={() => setHoveredPath(link.href)}
+                data-cursor="OPEN"
                 data-cursor-hover="true"
                 className={`relative px-4 sm:px-5 py-1.5 text-sm sm:text-base font-medium tracking-normal transition-colors duration-200 z-10 select-none ${
                   isHighlighted
@@ -89,7 +92,7 @@ export const Navbar: React.FC = () => {
                   />
                 )}
                 {link.label}
-              </Link>
+              </TransitionLink>
             );
           })}
         </nav>
@@ -114,14 +117,14 @@ export const Navbar: React.FC = () => {
         <div className="pointer-events-auto md:hidden fixed inset-0 top-[75px] bg-[var(--bg-canvas)] px-8 py-10 flex flex-col justify-between z-40 border-t border-[var(--text-main)]/10">
           <div className="space-y-6">
             {navLinks.map((link) => (
-              <Link
+              <TransitionLink
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="block text-3xl font-bold tracking-tight text-[var(--text-main)] hover:text-[#F10000] transition-colors"
               >
                 {link.label}
-              </Link>
+              </TransitionLink>
             ))}
           </div>
 

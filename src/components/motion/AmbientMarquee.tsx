@@ -35,12 +35,8 @@ export const AmbientMarquee: React.FC<AmbientMarqueeProps> = ({
   mode = "banner",
   className = "",
 }) => {
-  // Create an array for repeating rows
   const rowArray = Array.from({ length: Math.max(1, rows) }, (_, i) => i);
-
-  // Repeat sequence so that translation is seamlessly continuous
   const duplicatedItems = [...items, ...items, ...items, ...items];
-
   const isAmbient = mode === "ambient";
 
   return (
@@ -56,7 +52,6 @@ export const AmbientMarquee: React.FC<AmbientMarqueeProps> = ({
       aria-hidden="true"
     >
       {rowArray.map((rowIndex) => {
-        // Alternate directions if requested
         const rowDirection =
           direction === "alternate"
             ? rowIndex % 2 === 0
@@ -66,10 +61,10 @@ export const AmbientMarquee: React.FC<AmbientMarqueeProps> = ({
 
         const animationClass =
           rowDirection === "right"
-            ? "animate-ticker-right"
-            : "animate-ticker-left";
+            ? "animate-ticker-right motion-reduce:animate-none"
+            : "animate-ticker-left motion-reduce:animate-none";
 
-        const rowSpeed = speed * (1 + (rowIndex % 3) * 0.15); // Slight speed variation per row for natural drift
+        const rowSpeed = speed * (1 + (rowIndex % 3) * 0.15);
 
         return (
           <div

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Work smarter, not harder">
+  <title>06 — Work smarter, not harder</title>
+  <style>
+    .g-s { stroke: var(--glyph-ink, var(--text-main, #767676)); }
+    .g-a { fill: #F10000; }
+  </style>
+  <!-- Ground datum and off-center mechanical fulcrum -->
+  <line class="g-s" x1="8" y1="54" x2="56" y2="54" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <polygon class="g-s" points="24,38 32,54 16,54" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/>
+  <!-- Lever beam assembly pivoted flush on fulcrum apex -->
+  <g transform="rotate(14 24 38)">
+    <line class="g-s" x1="8" y1="35.5" x2="52" y2="35.5" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+    <!-- Heavy mass lifted on short arm -->
+    <rect class="g-s" x="8" y="16" width="15" height="18" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/>
+    <line class="g-s" x1="8" y1="16" x2="23" y2="34" stroke="currentColor" stroke-width="2"/>
+    <!-- Focal compact leverage block on long arm -->
+    <rect class="g-a" x="42" y="24" width="10" height="10" fill="#F10000"/>
+  </g>
+</svg>

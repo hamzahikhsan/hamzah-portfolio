@@ -22,27 +22,27 @@ export const DesignGallery: React.FC<DesignGalleryProps> = ({
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
 
   return (
-    <div className="w-full border border-white/10 bg-[#080808] font-mono">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#0c0c0c] text-xs">
+    <div className="w-full border border-[var(--text-main)]/15 bg-[var(--bg-canvas)] font-mono">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--text-main)]/15 bg-[var(--text-main)]/[0.03] text-xs">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-[#f10000]" />
-          <span className="text-white/40 uppercase tracking-widest text-[11px]">
+          <span className="text-[var(--text-muted)] uppercase tracking-widest text-[11px]">
             {title}
           </span>
         </div>
-        <span className="text-white/30 text-[10px]">
+        <span className="text-[var(--text-muted)] text-[10px]">
           TOTAL ARTIFACTS: {items.length}
         </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--text-main)]/15">
         {items.map((item, idx) => (
           <div
             key={idx}
             onClick={() => setSelectedImage(item)}
-            className="group relative bg-[#080808] p-4 cursor-pointer overflow-hidden transition-colors hover:bg-[#0f0f0f]"
+            className="group relative bg-[var(--bg-canvas)] p-4 cursor-pointer overflow-hidden transition-colors hover:bg-[var(--text-main)]/[0.03]"
           >
-            <div className="relative aspect-video w-full overflow-hidden border border-white/10 bg-[#050505]">
+            <div className="relative aspect-video w-full overflow-hidden border border-[var(--text-main)]/15 bg-[#050505]">
               <Image
                 src={item.src}
                 alt={item.caption}
@@ -58,7 +58,7 @@ export const DesignGallery: React.FC<DesignGalleryProps> = ({
             </div>
 
             <div className="mt-3 flex items-center justify-between text-[11px]">
-              <span className="text-white/80 truncate pr-2 font-sans font-medium">
+              <span className="text-[var(--text-main)]/85 truncate pr-2 font-sans font-medium">
                 {item.caption}
               </span>
               {item.tag && (

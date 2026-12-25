@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Never stop learning">
+  <title>02 — Never stop learning</title>
+  <style>
+    .g-s { stroke: var(--glyph-ink, var(--text-main, #767676)); }
+    .g-a { fill: #F10000; }
+    .g-as { stroke: #F10000; }
+  </style>
+  <!-- Outer iterative open frame -->
+  <path class="g-s" d="M38 10H10V54H54V26" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Inner iterative step -->
+  <path class="g-s" d="M34 20H20V44H44V30" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Focal origin node and continuous breakout growth vector -->
+  <rect class="g-a" x="29" y="29" width="6" height="6" fill="#F10000"/>
+  <path class="g-as" d="M33.5 30.5L52 12" stroke="#F10000" stroke-width="3.5" stroke-linecap="butt"/>
+  <polyline class="g-as" points="42,10 54,10 54,22" stroke="#F10000" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

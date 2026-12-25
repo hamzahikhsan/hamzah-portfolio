@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-interface WordScrubProps {
+export interface WordScrubProps {
   children: string;
   className?: string;
   highlightWords?: string[];
@@ -33,6 +33,7 @@ export const WordScrub: React.FC<WordScrubProps> = ({
 
     const el = containerRef.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const wordElements = el.querySelectorAll<HTMLElement>(".scrub-word");
     if (!wordElements.length) return;
@@ -82,7 +83,9 @@ export const WordScrub: React.FC<WordScrubProps> = ({
               {word}
             </span>{" "}
             {inlineComponent && index === inlineAfterIndex && (
-              <span className="inline-block align-middle mx-2">{inlineComponent}</span>
+              <span className="inline-block align-middle mx-2">
+                {inlineComponent}
+              </span>
             )}
           </React.Fragment>
         );

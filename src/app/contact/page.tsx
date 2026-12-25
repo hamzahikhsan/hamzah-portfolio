@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import React from "react";
 import { PageHero } from "@/components/PageHero";
 import { Footer } from "@/components/Footer";
@@ -10,6 +9,37 @@ import {
   Calendar,
   HelpCircle,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: { absolute: "Contact — Hamzah Ikhsan" },
+  description:
+    "Start a 10-day design-to-code MVP sprint, Figma design system build, or vocational UI/UX workshop with Hamzah Ikhsan via WhatsApp or direct email.",
+  alternates: {
+    canonical: "https://hamzahikhsan.my.id/contact/",
+  },
+  openGraph: {
+    title: "Contact — Hamzah Ikhsan",
+    description:
+      "Start a 10-day design-to-code MVP sprint, Figma design system build, or vocational UI/UX workshop with Hamzah Ikhsan via WhatsApp or direct email.",
+    url: "https://hamzahikhsan.my.id/contact/",
+    type: "website",
+    images: [{ url: "/assets/editorial/hamzah-studio-road.webp", width: 960, height: 1200 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact — Hamzah Ikhsan",
+    description:
+      "Start a 10-day design-to-code MVP sprint, Figma design system build, or vocational UI/UX workshop with Hamzah Ikhsan via WhatsApp or direct email.",
+    images: ["/assets/editorial/hamzah-studio-road.webp"],
+  },
+};
+
+const PROFILE_LINKS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/hamzah-ikhsan/" },
+  { label: "GitHub", href: "https://github.com/hamzahikhsan" },
+  { label: "Gumroad", href: "https://anikiisaan.gumroad.com/" },
+  { label: "Dribbble", href: "https://dribbble.com/hamzah_student" },
+];
 
 const FAQ_ITEMS = [
   {
@@ -26,7 +56,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Are you available for corporate training or institutional workshops?",
-    a: "Yes. Having trained over 100+ vocational students and government trainees at BBPVP Kemnaker, I offer customized curriculums in UI/UX systems design, Figma variables, and modern frontend slicing.",
+    a: "Yes. Having trained 100+ vocational students and government trainees at BBPVP Kemnaker, I offer customized curriculums in UI/UX systems design, Figma variables, and modern frontend slicing.",
   },
 ];
 
@@ -46,18 +76,18 @@ export default function ContactPage() {
       <section className="px-6 sm:px-12 py-16 sm:py-24 border-b border-[var(--text-main)]/15">
         <div className="max-w-[1920px] mx-auto">
           <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[#F10000] font-bold mb-6">
-            <span>[ CHAPTER 04 / INITIATE CONTACT ]</span>
+            <span>[ CHAPTER 05 / INITIATE CONTACT ]</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
-              <h1 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.9]">
+              <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.9]">
                 <span className="text-[var(--text-main)]">LET&apos;S BUILD </span>
                 <br />
                 <span className="stroke">SOMETHING </span>
                 <br />
                 <span className="text-[#F10000]">MEANINGFUL.</span>
-              </h1>
+              </h2>
               <p className="mt-8 text-xl sm:text-2xl text-[var(--text-muted)] font-light leading-relaxed max-w-2xl">
                 Whether you require an end-to-end 10-day MVP sprint, an enterprise design token system, or a high-converting editorial presence, my inbox is open.
               </p>
@@ -81,13 +111,13 @@ export default function ContactPage() {
                   SPRINT SLOTS AVAILABLE
                 </span>
                 <p className="text-xs text-[var(--text-muted)]">
-                  Accepting selected client engagements for Q4 2026. Fast turnaround guaranteed.
+                  Accepting selected client engagements for Q1 2027. Fast turnaround guaranteed.
                 </p>
               </div>
 
               <div className="pt-2 flex items-center gap-2 text-xs text-[var(--text-main)] font-semibold">
                 <Calendar className="w-4 h-4 text-[#F10000]" />
-                <span>Next intake: November 2026</span>
+                <span>Next intake: January 2027</span>
               </div>
             </div>
           </div>
@@ -103,6 +133,7 @@ export default function ContactPage() {
               href="https://wa.me/6281223324713"
               target="_blank"
               rel="noopener noreferrer"
+              data-cursor="OPEN"
               className="group p-8 sm:p-12 border border-[var(--text-main)]/15 hover:border-[#F10000] transition-colors flex flex-col justify-between min-h-[240px]"
             >
               <div>
@@ -129,6 +160,7 @@ export default function ContactPage() {
             {/* Direct Email */}
             <a
               href="mailto:hamzah.student0106@gmail.com"
+              data-cursor="OPEN"
               className="group p-8 sm:p-12 border border-[var(--text-main)]/15 hover:border-[#F10000] transition-colors flex flex-col justify-between min-h-[240px]"
             >
               <div>
@@ -151,6 +183,23 @@ export default function ContactPage() {
                 <ArrowUpRight className="w-4 h-4 text-[#F10000] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </div>
             </a>
+          </div>
+
+          {/* Public Profiles Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-20">
+            {PROFILE_LINKS.map((profile) => (
+              <a
+                key={profile.label}
+                href={profile.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="OPEN"
+                className="group flex items-center justify-between px-5 py-4 border border-[var(--text-main)]/15 hover:border-[#F10000] transition-colors text-xs uppercase font-bold tracking-wider text-[var(--text-main)]"
+              >
+                <span>{profile.label}</span>
+                <ArrowUpRight className="w-4 h-4 text-[#F10000] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            ))}
           </div>
 
           {/* Engagement FAQ */}

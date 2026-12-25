@@ -3,9 +3,18 @@
 /**
  * InfiniteGallery — endless 3D image field (drag / wheel / pinch / click-to-focus).
  * Clean-room rebuild from observed behaviour: deterministic 3D cell hashing,
- * rounded-box SDF fragment shader with fog, inertial camera, focus lerp.
+ * rounded-box SDF fragment shader with fog, inertial camera, focus lerp,
+ * capped DPR <= 2, WebGL fallback, and full GPU resource disposal on unmount.
  */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  Component,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -27,7 +36,14 @@ type FocusInfo = {
   media: GalleryMedia;
 };
 
-type CellInfo = { id: string; px: number; py: number; pz: number; size: number; imgIdx: number };
+type CellInfo = {
+  id: string;
+  px: number;
+  py: number;
+  pz: number;
+  size: number;
+  imgIdx: number;
+};
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -36,11 +52,36 @@ const rand = (n: number) => {
   return x - Math.floor(x);
 };
 
+// Shared module caches with reference-counted disposal when all galleries unmount
 const textureCache = new Map<string, THREE.Texture>();
-const loader = new THREE.TextureLoader();
+const pendingTextureCallbacks = new Map<string, Array<() => void>>();
 const cellCache = new Map<string, CellInfo[]>();
-const sharedGeometry = new THREE.PlaneGeometry(1, 1);
-const focusedRef: { current: { px: number; py: number; pz: number } | null } = { current: null };
+const loader = new THREE.TextureLoader();
+let sharedGeometry: THREE.PlaneGeometry | null = null;
+let activeGalleryMounts = 0;
+
+const focusedRef: { current: { px: number; py: number; pz: number } | null } = {
+  current: null,
+};
+
+function getSharedGeometry(): THREE.PlaneGeometry {
+  if (!sharedGeometry) {
+    sharedGeometry = new THREE.PlaneGeometry(1, 1);
+  }
+  return sharedGeometry;
+}
+
+function disposeSharedWebGLResources(): void {
+  textureCache.forEach((tex) => tex.dispose());
+  textureCache.clear();
+  pendingTextureCallbacks.clear();
+  cellCache.clear();
+  if (sharedGeometry) {
+    sharedGeometry.dispose();
+    sharedGeometry = null;
+  }
+  focusedRef.current = null;
+}
 
 const VERT = /* glsl */ `
 varying vec2 vUv;
@@ -94,31 +135,64 @@ void main() {
 `;
 
 function loadTexture(url: string, done: () => void) {
-  if (textureCache.has(url)) return done();
+  if (textureCache.has(url)) {
+    done();
+    return;
+  }
+
+  const waiting = pendingTextureCallbacks.get(url);
+  if (waiting) {
+    waiting.push(done);
+    return;
+  }
+
+  pendingTextureCallbacks.set(url, [done]);
   loader.setCrossOrigin("anonymous");
   loader.load(
     url,
     (t) => {
+      if (activeGalleryMounts <= 0) {
+        t.dispose();
+        pendingTextureCallbacks.delete(url);
+        return;
+      }
       t.minFilter = THREE.LinearMipmapLinearFilter;
       t.magFilter = THREE.LinearFilter;
       t.generateMipmaps = true;
       t.colorSpace = THREE.SRGBColorSpace;
       t.needsUpdate = true;
       textureCache.set(url, t);
-      done();
+
+      const callbacks = pendingTextureCallbacks.get(url) ?? [];
+      pendingTextureCallbacks.delete(url);
+      callbacks.forEach((cb) => cb());
     },
     undefined,
-    () => console.warn("InfiniteGallery: failed to load", url),
+    () => {
+      pendingTextureCallbacks.delete(url);
+      console.warn("InfiniteGallery: failed to load", url);
+    }
   );
 }
 
-function cellItems(cx: number, cy: number, cz: number, cell: number, density: number, imageSize: number): CellInfo[] {
+function cellItems(
+  cx: number,
+  cy: number,
+  cz: number,
+  cell: number,
+  density: number,
+  imageSize: number
+): CellInfo[] {
   const key = `${cx},${cy},${cz}|${cell}|${density}|${imageSize}`;
   const hit = cellCache.get(key);
   if (hit) return hit;
+
   let seed = 0;
-  for (let i = 0; i < key.length; i++) seed = ((seed << 5) - seed + key.charCodeAt(i)) | 0;
+  for (let i = 0; i < key.length; i++) {
+    seed = ((seed << 5) - seed + key.charCodeAt(i)) | 0;
+  }
   seed = Math.abs(seed);
+
   const out: CellInfo[] = [];
   for (let n = 0; n < density; n++) {
     const s = seed + 7919 * n;
@@ -167,6 +241,8 @@ function ImagePlane({
   const opacity = useRef(isFocused() ? 1 : 0);
   const ready = useRef(false);
 
+  const geometry = useMemo(() => getSharedGeometry(), []);
+
   const scale = useMemo(() => {
     const ar = media.width / media.height;
     return new THREE.Vector3(info.size * ar, info.size, 1);
@@ -184,14 +260,26 @@ function ImagePlane({
         },
       ]),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
+    []
   );
 
   useEffect(() => {
+    let active = true;
     loadTexture(media.url, () => {
-      ready.current = true;
+      if (active) ready.current = true;
     });
+    return () => {
+      active = false;
+    };
   }, [media.url]);
+
+  // Explicit material disposal on unmount
+  useEffect(() => {
+    const mat = matRef.current;
+    return () => {
+      mat?.dispose();
+    };
+  }, []);
 
   const fadeDist = cellSize * (viewRange + 1);
 
@@ -216,7 +304,9 @@ function ImagePlane({
     const dz = info.pz - cam.z;
     const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
     const focused = isFocused();
-    opacity.current = focused ? 1 : lerp(opacity.current, dist < fadeDist ? 1 : 0, 0.12);
+    opacity.current = focused
+      ? 1
+      : lerp(opacity.current, dist < fadeDist ? 1 : 0, 0.12);
     mat.uniforms.uOpacity.value = opacity.current;
     mat.uniforms.uRadius.value = imageRadius;
     mat.uniforms.uSize.value.set(scale.x, scale.y);
@@ -228,14 +318,21 @@ function ImagePlane({
   return (
     <mesh
       ref={meshRef}
-      geometry={sharedGeometry}
+      geometry={geometry}
       position={[info.px, info.py, info.pz]}
       scale={scale}
       visible={false}
       onClick={(e) => {
         if (!onFocus) return;
         e.stopPropagation();
-        onFocus({ px: info.px, py: info.py, pz: info.pz, scaleX: scale.x, scaleY: scale.y, media });
+        onFocus({
+          px: info.px,
+          py: info.py,
+          pz: info.pz,
+          scaleX: scale.x,
+          scaleY: scale.y,
+          media,
+        });
       }}
     >
       <shaderMaterial
@@ -253,15 +350,33 @@ function ImagePlane({
 }
 
 function Cell({
-  cx, cy, cz, images, cellSize, density, imageSize, camRef, viewRange, imageRadius, onFocus,
+  cx,
+  cy,
+  cz,
+  images,
+  cellSize,
+  density,
+  imageSize,
+  camRef,
+  viewRange,
+  imageRadius,
+  onFocus,
 }: {
-  cx: number; cy: number; cz: number; images: GalleryMedia[]; cellSize: number; density: number;
-  imageSize: number; camRef: React.MutableRefObject<Cam>; viewRange: number; imageRadius: number;
+  cx: number;
+  cy: number;
+  cz: number;
+  images: GalleryMedia[];
+  cellSize: number;
+  density: number;
+  imageSize: number;
+  camRef: React.MutableRefObject<Cam>;
+  viewRange: number;
+  imageRadius: number;
   onFocus: ((f: FocusInfo) => void) | null;
 }) {
   const items = useMemo(
     () => cellItems(cx, cy, cz, cellSize, density, imageSize),
-    [cx, cy, cz, cellSize, density, imageSize],
+    [cx, cy, cz, cellSize, density, imageSize]
   );
   return (
     <>
@@ -303,10 +418,19 @@ type SceneProps = {
 
 function Scene(p: SceneProps) {
   const { camera, gl } = useThree();
+  const backdropGeomRef = useRef<THREE.PlaneGeometry>(null);
+  const backdropMatRef = useRef<THREE.MeshBasicMaterial>(null);
+
   const offsets = useMemo(() => {
     const r = p.viewRange + 1;
     const out: { dx: number; dy: number; dz: number }[] = [];
-    for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let c = -r; c <= r; c++) out.push({ dx: a, dy: b, dz: c });
+    for (let a = -r; a <= r; a++) {
+      for (let b = -r; b <= r; b++) {
+        for (let c = -r; c <= r; c++) {
+          out.push({ dx: a, dy: b, dz: c });
+        }
+      }
+    }
     return out;
   }, [p.viewRange]);
 
@@ -326,19 +450,29 @@ function Scene(p: SceneProps) {
     focusTarget: null as FocusInfo | null,
     dragDistSq: 0,
   });
+
   const camRef = useRef<Cam>({ x: 0, y: 0, z: 50 });
-  const [cells, setCells] = useState<{ key: string; cx: number; cy: number; cz: number }[]>([]);
+  const [cells, setCells] = useState<
+    { key: string; cx: number; cy: number; cz: number }[]
+  >([]);
+
   const interactiveRef = useRef(p.interactive);
-  interactiveRef.current = p.interactive;
-  const notify = useRef(p.onFocusChange);
-  notify.current = p.onFocusChange;
+  const notifyRef = useRef(p.onFocusChange);
+
+  useEffect(() => {
+    interactiveRef.current = p.interactive;
+  }, [p.interactive]);
+
+  useEffect(() => {
+    notifyRef.current = p.onFocusChange;
+  }, [p.onFocusChange]);
 
   const setFocus = useCallback((f: FocusInfo | null) => {
     const s = st.current;
     s.focused = !!f;
     s.focusTarget = f;
     focusedRef.current = f ? { px: f.px, py: f.py, pz: f.pz } : null;
-    notify.current?.(f ? f.media : null);
+    notifyRef.current?.(f ? f.media : null);
     if (f) {
       s.vel = { x: 0, y: 0, z: 0 };
       s.tgt = { x: 0, y: 0, z: 0 };
@@ -348,23 +482,38 @@ function Scene(p: SceneProps) {
 
   const rebuild = useCallback(
     (x: number, y: number, z: number) => {
-      const a = Math.floor(x / p.cellSize), b = Math.floor(y / p.cellSize), c = Math.floor(z / p.cellSize);
-      setCells(offsets.map((o) => ({ key: `${a + o.dx},${b + o.dy},${c + o.dz}`, cx: a + o.dx, cy: b + o.dy, cz: c + o.dz })));
+      const a = Math.floor(x / p.cellSize);
+      const b = Math.floor(y / p.cellSize);
+      const c = Math.floor(z / p.cellSize);
+      setCells(
+        offsets.map((o) => ({
+          key: `${a + o.dx},${b + o.dy},${c + o.dz}`,
+          cx: a + o.dx,
+          cy: b + o.dy,
+          cz: c + o.dz,
+        }))
+      );
     },
-    [offsets, p.cellSize],
+    [offsets, p.cellSize]
   );
 
   const onFocus = useCallback(
     (f: FocusInfo) => {
       const s = st.current;
       if (s.dragDistSq > 16 || !interactiveRef.current) return;
-      if (s.focused && s.focusTarget && s.focusTarget.px === f.px && s.focusTarget.py === f.py && s.focusTarget.pz === f.pz) {
+      if (
+        s.focused &&
+        s.focusTarget &&
+        s.focusTarget.px === f.px &&
+        s.focusTarget.py === f.py &&
+        s.focusTarget.pz === f.pz
+      ) {
         setFocus(null);
         return;
       }
       setFocus(f);
     },
-    [setFocus],
+    [setFocus]
   );
 
   useEffect(() => {
@@ -373,7 +522,7 @@ function Scene(p: SceneProps) {
     rebuild(s.pos.x, s.pos.y, s.pos.z);
   }, [camera, rebuild]);
 
-  // clear focus when interaction disengages
+  // Clear focus when interaction disengages
   useEffect(() => {
     if (!p.interactive && st.current.focused) setFocus(null);
   }, [p.interactive, setFocus]);
@@ -382,19 +531,27 @@ function Scene(p: SceneProps) {
     const el = gl.domElement;
     const s = st.current;
     const on = () => interactiveRef.current;
+
     const down = (e: MouseEvent) => {
       if (!on()) return;
       s.dragging = true;
       s.lastMouse = { x: e.clientX, y: e.clientY };
       s.dragDistSq = 0;
     };
-    const up = () => { s.dragging = false; };
+    const up = () => {
+      s.dragging = false;
+    };
     const move = (e: MouseEvent) => {
-      const w = el.clientWidth || 1, h = el.clientHeight || 1;
+      const w = el.clientWidth || 1;
+      const h = el.clientHeight || 1;
       const r = el.getBoundingClientRect();
-      s.mouse = { x: ((e.clientX - r.left) / w) * 2 - 1, y: -(((e.clientY - r.top) / h) * 2) + 1 };
+      s.mouse = {
+        x: ((e.clientX - r.left) / w) * 2 - 1,
+        y: -(((e.clientY - r.top) / h) * 2) + 1,
+      };
       if (s.dragging && on()) {
-        const dx = e.clientX - s.lastMouse.x, dy = e.clientY - s.lastMouse.y;
+        const dx = e.clientX - s.lastMouse.x;
+        const dy = e.clientY - s.lastMouse.y;
         s.dragDistSq += dx * dx + dy * dy;
         if (s.focused) {
           if (s.dragDistSq > 16) setFocus(null);
@@ -412,7 +569,9 @@ function Scene(p: SceneProps) {
       s.scrollAccum += e.deltaY * 0.006;
     };
     const dist = (t: { clientX: number; clientY: number }[]) =>
-      t.length < 2 ? 0 : Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      t.length < 2
+        ? 0
+        : Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     const ts = (e: TouchEvent) => {
       if (!on()) return;
       e.preventDefault();
@@ -425,7 +584,8 @@ function Scene(p: SceneProps) {
       e.preventDefault();
       const t = Array.from(e.touches);
       if (t.length === 1 && s.lastTouches.length >= 1) {
-        const dx = t[0].clientX - s.lastTouches[0].clientX, dy = t[0].clientY - s.lastTouches[0].clientY;
+        const dx = t[0].clientX - s.lastTouches[0].clientX;
+        const dy = t[0].clientY - s.lastTouches[0].clientY;
         s.dragDistSq += dx * dx + dy * dy;
         if (s.focused) setFocus(null);
         s.tgt.x -= dx * p.dragSpeed * 0.02;
@@ -442,15 +602,20 @@ function Scene(p: SceneProps) {
       s.lastTouches = Array.from(e.touches);
       s.lastTouchDist = dist(s.lastTouches);
     };
-    const leave = () => { s.mouse = { x: 0, y: 0 }; s.dragging = false; };
+    const leave = () => {
+      s.mouse = { x: 0, y: 0 };
+      s.dragging = false;
+    };
+
     el.addEventListener("mousedown", down);
     window.addEventListener("mouseup", up);
-    window.addEventListener("mousemove", move);
+    window.addEventListener("mousemove", move, { passive: true });
     el.addEventListener("mouseleave", leave);
     el.addEventListener("wheel", wheel, { passive: false });
     el.addEventListener("touchstart", ts, { passive: false });
     el.addEventListener("touchmove", tm, { passive: false });
     el.addEventListener("touchend", te, { passive: false });
+
     return () => {
       el.removeEventListener("mousedown", down);
       window.removeEventListener("mouseup", up);
@@ -463,7 +628,16 @@ function Scene(p: SceneProps) {
     };
   }, [gl, p.dragSpeed, setFocus]);
 
-  useEffect(() => () => { focusedRef.current = null; }, []);
+  // Explicit disposal of invisible backdrop geometry & material
+  useEffect(() => {
+    const bgGeom = backdropGeomRef.current;
+    const bgMat = backdropMatRef.current;
+    return () => {
+      focusedRef.current = null;
+      bgGeom?.dispose();
+      bgMat?.dispose();
+    };
+  }, []);
 
   useFrame(() => {
     const s = st.current;
@@ -503,7 +677,9 @@ function Scene(p: SceneProps) {
       s.tgt.z *= p.friction;
     }
     camRef.current = { x: s.pos.x, y: s.pos.y, z: s.pos.z };
-    const key = `${Math.floor(s.pos.x / p.cellSize)},${Math.floor(s.pos.y / p.cellSize)},${Math.floor(s.pos.z / p.cellSize)}`;
+    const key = `${Math.floor(s.pos.x / p.cellSize)},${Math.floor(
+      s.pos.y / p.cellSize
+    )},${Math.floor(s.pos.z / p.cellSize)}`;
     if (key !== s.lastKey) {
       s.lastKey = key;
       rebuild(s.pos.x, s.pos.y, s.pos.z);
@@ -513,15 +689,20 @@ function Scene(p: SceneProps) {
   return (
     <>
       {p.allowFocus && (
-        <mesh position={[camera.position.x, camera.position.y, camera.position.z - 400]} onClick={() => setFocus(null)}>
-          <planeGeometry args={[10000, 10000]} />
-          <meshBasicMaterial visible={false} />
+        <mesh
+          position={[0, 0, -400]}
+          onClick={() => setFocus(null)}
+        >
+          <planeGeometry ref={backdropGeomRef} args={[10000, 10000]} />
+          <meshBasicMaterial ref={backdropMatRef} visible={false} />
         </mesh>
       )}
       {cells.map((c) => (
         <Cell
           key={c.key}
-          cx={c.cx} cy={c.cy} cz={c.cz}
+          cx={c.cx}
+          cy={c.cy}
+          cz={c.cz}
           images={p.images}
           cellSize={p.cellSize}
           density={p.density}
@@ -533,6 +714,96 @@ function Scene(p: SceneProps) {
         />
       ))}
     </>
+  );
+}
+
+// Lightweight error boundary so WebGL context errors degrade cleanly to 2D grid
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class GalleryErrorBoundary extends Component<
+  { fallback: React.ReactNode; children: React.ReactNode },
+  ErrorBoundaryState
+> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
+
+function emptySubscribe(): () => void {
+  return () => {};
+}
+
+let cachedWebGLSupport: boolean | null = null;
+function getWebGLSupportSnapshot(): boolean {
+  if (typeof window === "undefined") return true;
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
+  try {
+    const canvas = document.createElement("canvas");
+    const ctx =
+      canvas.getContext("webgl2") ||
+      canvas.getContext("webgl") ||
+      canvas.getContext("experimental-webgl");
+    cachedWebGLSupport = Boolean(ctx);
+  } catch {
+    cachedWebGLSupport = false;
+  }
+  return cachedWebGLSupport;
+}
+
+function getWebGLSupportServerSnapshot(): boolean {
+  return true;
+}
+
+function FallbackArtifactGrid({
+  images,
+  onFocusChange,
+}: {
+  images: GalleryMedia[];
+  onFocusChange?: (m: GalleryMedia | null) => void;
+}) {
+  return (
+    <div className="w-full h-full overflow-y-auto p-6 sm:p-8 bg-[#080808]">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {images.map((item) => (
+          <button
+            key={item.url}
+            type="button"
+            onClick={() => onFocusChange?.(item)}
+            className="group text-left border border-white/15 bg-black/60 hover:border-[#F10000] transition-colors overflow-hidden"
+          >
+            <div className="aspect-[4/3] w-full overflow-hidden bg-[#111111]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.url}
+                alt={item.label || "Portfolio artifact"}
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300"
+              />
+            </div>
+            {(item.label || item.meta) && (
+              <div className="p-2.5 font-mono text-[10px] tracking-wider">
+                <div className="text-white font-bold truncate">
+                  {item.label}
+                </div>
+                {item.meta && (
+                  <div className="text-white/50 truncate">{item.meta}</div>
+                )}
+              </div>
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -585,38 +856,74 @@ export default function InfiniteGallery({
 }: InfiniteGalleryProps) {
   const bg = useMemo(() => new THREE.Color(backgroundColor), [backgroundColor]);
   const fog = useMemo(() => new THREE.Color(fogColor), [fogColor]);
-  const [dpr, setDpr] = useState(1);
-  useEffect(() => setDpr(Math.min(window.devicePixelRatio || 1, 1.5)), []);
+  const hasWebGL = useSyncExternalStore(
+    emptySubscribe,
+    getWebGLSupportSnapshot,
+    getWebGLSupportServerSnapshot
+  );
+
+  useEffect(() => {
+    activeGalleryMounts += 1;
+    return () => {
+      activeGalleryMounts = Math.max(0, activeGalleryMounts - 1);
+      if (activeGalleryMounts === 0) {
+        disposeSharedWebGLResources();
+      }
+    };
+  }, []);
+
+  const fallback = (
+    <FallbackArtifactGrid images={images} onFocusChange={onFocusChange} />
+  );
+
+  if (!hasWebGL) {
+    return (
+      <div
+        className={`relative overflow-hidden ${className}`}
+        style={{ width: "100%", height: "100%" }}
+      >
+        {fallback}
+      </div>
+    );
+  }
 
   return (
-    <div data-lenis-prevent={interactive ? "" : undefined} className={`relative overflow-hidden ${interactive ? "touch-none" : ""} ${className}`} style={{ width: "100%", height: "100%" }}>
-      <Canvas
-        className="absolute inset-0 h-full w-full"
-        camera={{ position: [0, 0, 50], fov: 60, near: 1, far: 500 }}
-        dpr={dpr}
-        flat
-        frameloop={paused ? "demand" : "always"}
-        gl={{ antialias: false, powerPreference: "high-performance" }}
-      >
-        <color attach="background" args={[bg]} />
-        <fog attach="fog" args={[fog, fogNear, fogFar]} />
-        <Scene
-          images={images}
-          cellSize={cellSize}
-          density={density}
-          imageSize={imageSize}
-          viewRange={viewRange}
-          dragSpeed={dragSpeed}
-          driftAmount={driftAmount}
-          friction={friction}
-          autoZoom={autoZoom}
-          autoZoomSpeed={autoZoomSpeed}
-          imageRadius={imageRadius}
-          allowFocus={allowImageFocusOnClick}
-          interactive={interactive}
-          onFocusChange={onFocusChange}
-        />
-      </Canvas>
+    <div
+      data-lenis-prevent={interactive ? "" : undefined}
+      className={`relative overflow-hidden ${
+        interactive ? "touch-none" : "touch-pan-y"
+      } ${className}`}
+      style={{ width: "100%", height: "100%" }}
+    >
+      <GalleryErrorBoundary fallback={fallback}>
+        <Canvas
+          className="absolute inset-0 h-full w-full"
+          camera={{ position: [0, 0, 50], fov: 60, near: 1, far: 500 }}
+          dpr={[1, 2]}
+          flat
+          frameloop={paused ? "demand" : "always"}
+          gl={{ antialias: false, powerPreference: "high-performance" }}
+        >
+          <color attach="background" args={[bg]} />
+          <fog attach="fog" args={[fog, fogNear, fogFar]} />
+          <Scene
+            images={images}
+            cellSize={cellSize}
+            density={density}
+            imageSize={imageSize}
+            viewRange={viewRange}
+            dragSpeed={dragSpeed}
+            driftAmount={driftAmount}
+            friction={friction}
+            autoZoom={autoZoom}
+            autoZoomSpeed={autoZoomSpeed}
+            imageRadius={imageRadius}
+            allowFocus={allowImageFocusOnClick}
+            interactive={interactive}
+            onFocusChange={onFocusChange}
+          />
+        </Canvas>
+      </GalleryErrorBoundary>
     </div>
   );
 }

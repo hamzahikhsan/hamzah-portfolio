@@ -10,32 +10,42 @@ const VOLCANO_QUOTE =
   "Love is a temporary madness, it erupts like volcanoes and then subsides. When it does, you have to discover if your roots have become so entwined together that it is inconceivable you should ever part.";
 
 export const LovesVolcanoSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const quoteMarkRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const section = sectionRef.current;
+    if (!section) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (quoteMarkRef.current) {
-      gsap.fromTo(
-        quoteMarkRef.current,
-        { xPercent: 30 },
-        {
-          xPercent: -30,
-          ease: "none",
-          scrollTrigger: {
-            trigger: quoteMarkRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
-    }
+    const ctx = gsap.context(() => {
+      if (quoteMarkRef.current) {
+        gsap.fromTo(
+          quoteMarkRef.current,
+          { xPercent: 30 },
+          {
+            xPercent: -30,
+            ease: "none",
+            scrollTrigger: {
+              trigger: quoteMarkRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+    }, section);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section className="py-20 sm:py-32 px-6 sm:px-12 bg-[var(--bg-canvas)] border-t border-[var(--text-main)]/15 transition-colors duration-300 relative overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="py-20 sm:py-32 px-5 sm:px-12 bg-[var(--bg-canvas)] border-t border-[var(--text-main)]/15 transition-colors duration-300 relative overflow-hidden"
+    >
       <div className="max-w-[1920px] mx-auto">
         {/* Section Marker */}
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#F10000] font-bold mb-8">

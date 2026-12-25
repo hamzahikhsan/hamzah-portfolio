@@ -35,8 +35,8 @@ const FACTS: FactItem[] = [
     headline: "ESSENTIAL READINGS",
     description:
       "Formative texts: Vignelli’s Canon, The Design of Everyday Things, Clean Code, and Swiss Graphic Design. A deep conviction that timeless typography and mathematical grids outlive fleeting software trends.",
-    image: "/assets/64a5e4ff9e98db9ca017676d_whiteboard_2x.webp",
-    imageAlt: "System architecture and design token study artifacts",
+    image: "/assets/editorial/hamzah-mentoring-whiteboard.webp",
+    imageAlt: "Conceptual wireframe whiteboard illustration symbolizing design system study",
     meta: ["SWISS TYPOGRAPHY", "SYSTEMS ARCHITECTURE"],
     icon: BookOpen,
   },
@@ -46,8 +46,8 @@ const FACTS: FactItem[] = [
     headline: "BOGOR TO THE WORLD",
     description:
       "Rooted in Bogor & Jakarta, building for global product teams. From late-night SMK IDN coding sessions to mentoring 100+ vocational students and shipping production MVPs.",
-    image: "/assets/6479e6e60a8a2d1ae71f6c00_student.webp",
-    imageAlt: "Vocational classroom and teaching grounds",
+    image: "/assets/editorial/hamzah-vocational-class.webp",
+    imageAlt: "Conceptual illustration of a minimalist vocational design classroom",
     meta: ["BOGOR / JAKARTA", "100+ DESIGNERS MENTORED"],
     icon: MapPin,
   },
@@ -109,7 +109,7 @@ export const FastFacts: React.FC = () => {
                   {/* Top Header Row */}
                   <div className="flex items-center justify-between pb-6 border-b border-[var(--text-main)]/15 mb-6">
                     <span className="font-mono text-xs font-bold text-[#F10000] group-hover:translate-x-1 transition-transform">
-                      {fact.number} // {fact.category}
+                      {fact.number} {"//"} {fact.category}
                     </span>
                     <Icon className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[#F10000] transition-colors" />
                   </div>

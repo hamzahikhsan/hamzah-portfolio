@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import React from "react";
 import { PageHero } from "@/components/PageHero";
 import { CaseStudies } from "@/components/CaseStudies";
@@ -7,6 +6,30 @@ import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
 import InfiniteProjectGallery from "@/components/gallery/InfiniteProjectGallery";
 import { Terminal, Layers, Sparkles, ArrowDownRight } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: { absolute: "Selected Works — Hamzah Ikhsan" },
+  description:
+    "Case studies and capabilities by Hamzah Ikhsan across UX architecture, Figma design systems, 3D WebGL storefronts, and 10-day Next.js MVP sprints.",
+  alternates: {
+    canonical: "https://hamzahikhsan.my.id/work/",
+  },
+  openGraph: {
+    title: "Selected Works — Hamzah Ikhsan",
+    description:
+      "Case studies and capabilities by Hamzah Ikhsan across UX architecture, Figma design systems, 3D WebGL storefronts, and 10-day Next.js MVP sprints.",
+    url: "https://hamzahikhsan.my.id/work/",
+    type: "website",
+    images: [{ url: "/assets/projects/maioffice.png", width: 1440, height: 1148 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Selected Works — Hamzah Ikhsan",
+    description:
+      "Case studies and capabilities by Hamzah Ikhsan across UX architecture, Figma design systems, 3D WebGL storefronts, and 10-day Next.js MVP sprints.",
+    images: ["/assets/projects/maioffice.png"],
+  },
+};
 
 const SERVICES = [
   {
@@ -20,7 +43,7 @@ const SERVICES = [
       "Interactive High-Fidelity Prototyping",
     ],
     description:
-      "Transforming complex workflows into effortless interfaces. Every decision is measured against task completion speed and verified user satisfaction.",
+      "Turning dense product workflows into clear, fast interfaces. Every decision is measured against task completion speed and verified user satisfaction.",
   },
   {
     number: "02",
@@ -46,7 +69,7 @@ const SERVICES = [
       "10-Day Production Sprints",
     ],
     description:
-      "Bridging the chasm between design files and live code. Production-ready web applications deployed with sub-second performance and hardened Nginx infra.",
+      "Translating Figma systems directly into production Next.js code. Production-ready web applications deployed with sub-second performance and hardened Nginx infra.",
   },
 ];
 
@@ -66,16 +89,16 @@ export default function WorkPage() {
       <section className="px-6 sm:px-12 py-16 sm:py-24 border-b border-[var(--text-main)]/15">
         <div className="max-w-[1920px] mx-auto">
           <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[#F10000] font-bold mb-6">
-            <span>[ CHAPTER 01 / WORKS &amp; CAPABILITIES ]</span>
+            <span>[ CHAPTER 03 / WORKS &amp; CAPABILITIES ]</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
-              <h1 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.9]">
+              <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.9]">
                 <span className="text-[var(--text-main)]">THE GOLDEN </span>
                 <br />
                 <span className="text-[#F10000]">RULE OF UX.</span>
-              </h1>
+              </h2>
               <p className="mt-8 text-xl sm:text-2xl text-[var(--text-muted)] italic font-normal leading-relaxed max-w-2xl">
                 &ldquo;Treat your user the way you would want to be treated: respect their attention, eliminate unnecessary friction, and ship products that solve real problems.&rdquo;
               </p>
@@ -90,6 +113,7 @@ export default function WorkPage() {
               </p>
               <a
                 href="#services"
+                data-cursor="OPEN"
                 className="inline-flex items-center gap-2 text-xs uppercase text-[var(--text-main)] font-bold hover:text-[#F10000] transition-colors pt-2"
               >
                 <span>JUMP TO DISCIPLINES</span>
@@ -113,7 +137,7 @@ export default function WorkPage() {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-sm uppercase">
-              Integrated design and engineering services engineered to scale startups and modernize enterprises.
+              Integrated design and frontend engineering built to scale startups and modernize teams.
             </p>
           </div>
 
@@ -172,8 +196,8 @@ export default function WorkPage() {
 
       {/* Next Chapter CTA: THOUGHTS */}
       <NextChapter
-        href="/thoughts"
-        chapterNumber="03"
+        href="/thoughts/"
+        chapterNumber="04"
         chapterTitle="THOUGHTS &amp; ESSAYS"
         summary="Essays on UX ethics, single ease questions, design token systems, and rapid prototyping workflows."
       />

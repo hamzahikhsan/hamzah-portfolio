@@ -77,15 +77,15 @@ export const MemoirRoadSection: React.FC = () => {
                 <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--text-main)]/15 filter grayscale contrast-110 hover:grayscale-0 transition-[filter] duration-500 shadow-xl group">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/assets/64a5e4ff9e98db9ca017676d_whiteboard_2x.webp"
-                    alt="System sketching on whiteboard"
+                    src="/assets/editorial/hamzah-mentoring-whiteboard.webp"
+                    alt="Conceptual wireframe whiteboard illustration in high-contrast monochrome"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
               </TiltCard>
               <div className="flex items-center justify-between mt-3 text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
-                <span>FIG 01. THE WHITEBOARD ERA</span>
-                <span className="text-[#F10000]">JAKARTA // 2022</span>
+                <span>FIG 01. SYSTEMS &amp; WIREFRAME THINKING</span>
+                <span className="text-[#F10000]">CONCEPTUAL PLATE</span>
               </div>
             </div>
 
@@ -95,8 +95,8 @@ export const MemoirRoadSection: React.FC = () => {
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--text-main)]/15 filter grayscale contrast-110 hover:grayscale-0 transition-[filter] duration-500 shadow-xl group">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/assets/6479e6e60a8a2d1ae71f6c00_student.webp"
-                    alt="Hamzah mentoring vocational students"
+                    src="/assets/editorial/hamzah-vocational-class.webp"
+                    alt="Conceptual illustration of a vocational design training classroom"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>

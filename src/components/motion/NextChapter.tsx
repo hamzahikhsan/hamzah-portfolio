@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { TransitionLink } from "./TransitionLink";
 
 export interface NextChapterProps {
   href?: string;
@@ -12,6 +12,15 @@ export interface NextChapterProps {
   className?: string;
 }
 
+function formatChapterNumber(raw: string): string {
+  const cleaned = raw.trim();
+  if (/^\d+$/.test(cleaned)) {
+    const numeric = Number.parseInt(cleaned, 10);
+    return String(numeric).padStart(2, "0");
+  }
+  return cleaned;
+}
+
 export const NextChapter: React.FC<NextChapterProps> = ({
   href = "/work",
   chapterNumber = "01",
@@ -19,12 +28,17 @@ export const NextChapter: React.FC<NextChapterProps> = ({
   summary = "Explore live case studies, systems architecture, and 10-day MVP production sprints.",
   className = "",
 }) => {
+  const formattedChapter = formatChapterNumber(chapterNumber);
+
   return (
-    <section className={`relative w-full overflow-hidden bg-[var(--bg-canvas)] transition-colors duration-300 ${className}`}>
-      <Link
+    <section
+      className={`relative w-full overflow-hidden bg-[var(--bg-canvas)] transition-colors duration-300 ${className}`}
+    >
+      <TransitionLink
         href={href}
+        data-cursor="OPEN"
         data-cursor-hover="true"
-        data-cursor-text="EXPLORE"
+        data-cursor-text="OPEN"
         data-cursor-magnetic="true"
         className="group relative block w-full border-t border-[var(--text-main)]/15 py-20 sm:py-32 px-6 sm:px-12 select-none overflow-hidden transition-colors duration-500"
       >
@@ -39,8 +53,8 @@ export const NextChapter: React.FC<NextChapterProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-12 border-b border-[var(--text-main)]/15 group-hover:border-white/30 pb-4 transition-colors duration-300">
             <div className="flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-[#F10000] group-hover:bg-white transition-colors duration-300 animate-pulse" />
-              <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[var(--text-main)] group-hover:text-white transition-colors duration-300">
-                [ CHAPTER {chapterNumber} &bull; {chapterTitle} ]
+              <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[var(--text-main)] group-hover:text-white transition-colors duration-300 tabular-nums">
+                [ CHAPTER {formattedChapter} &bull; {chapterTitle} ]
               </span>
             </div>
 
@@ -56,14 +70,14 @@ export const NextChapter: React.FC<NextChapterProps> = ({
               <span className="text-[#F10000] group-hover:text-white transition-colors duration-300">
                 NEXT
               </span>
-              <span className="stroke group-hover:text-transparent group-hover:[-webkit-text-stroke:2px_#ffffff] transition-all duration-300">
+              <span className="stroke group-hover:text-transparent group-hover:[-webkit-text-stroke:2px_#ffffff] transition-colors duration-300">
                 CHAPTER
               </span>
             </div>
 
             {/* Interactive Arrow Button */}
             <div className="shrink-0 flex items-center gap-4 mt-4 lg:mt-0">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full border border-[var(--text-main)]/30 group-hover:border-white bg-transparent flex items-center justify-center transition-all duration-300 group-hover:bg-white">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full border border-[var(--text-main)]/30 group-hover:border-white bg-transparent flex items-center justify-center transition-colors duration-300 group-hover:bg-white">
                 <ArrowUpRight className="w-8 h-8 sm:w-10 sm:h-10 text-[var(--text-main)] group-hover:text-[#F10000] transform transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-110" />
               </div>
             </div>
@@ -74,12 +88,12 @@ export const NextChapter: React.FC<NextChapterProps> = ({
             <p className="text-[var(--text-muted)] group-hover:text-white/90 max-w-xl transition-colors duration-300 uppercase tracking-wide">
               {summary}
             </p>
-            <span className="text-xs text-[#F10000] group-hover:text-white font-bold tracking-widest uppercase transition-colors duration-300">
-              CLICK TO NAVIGATE &bull; 0{chapterNumber}
+            <span className="text-xs text-[#F10000] group-hover:text-white font-bold tracking-widest uppercase transition-colors duration-300 tabular-nums">
+              CLICK TO NAVIGATE &bull; {formattedChapter}
             </span>
           </div>
         </div>
-      </Link>
+      </TransitionLink>
     </section>
   );
 };

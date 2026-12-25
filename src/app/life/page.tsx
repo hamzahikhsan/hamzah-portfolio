@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import React from "react";
 import { PageHero } from "@/components/PageHero";
 import { LifeRhymeSection } from "@/components/LifeRhymeSection";
@@ -10,10 +9,34 @@ import { Metrics } from "@/components/Metrics";
 import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
 
+export const metadata: Metadata = {
+  title: { absolute: "My Life — Hamzah Ikhsan" },
+  description:
+    "Memoir, sprint framework, and milestones of Hamzah Ikhsan—from SMK IDN Bogor to shipping MAIOFFICE and mentoring 100+ vocational design students.",
+  alternates: {
+    canonical: "https://hamzahikhsan.my.id/life/",
+  },
+  openGraph: {
+    title: "My Life — Hamzah Ikhsan",
+    description:
+      "Memoir, sprint framework, and milestones of Hamzah Ikhsan—from SMK IDN Bogor to shipping MAIOFFICE and mentoring 100+ vocational design students.",
+    url: "https://hamzahikhsan.my.id/life/",
+    type: "profile",
+    images: [{ url: "/assets/editorial/hamzah-life-capsule.webp", width: 1280, height: 720 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "My Life — Hamzah Ikhsan",
+    description:
+      "Memoir, sprint framework, and milestones of Hamzah Ikhsan—from SMK IDN Bogor to shipping MAIOFFICE and mentoring 100+ vocational design students.",
+    images: ["/assets/editorial/hamzah-life-capsule.webp"],
+  },
+};
+
 export default function LifePage() {
   return (
     <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] transition-colors duration-300">
-      {/* 1. HERO (1:1 with Won J You: Z-10 Red SVG MY LIFE, Z-20 Cutout Portrait) */}
+      {/* 1. HERO (Z-10 Red SVG MY LIFE, Z-20 Cutout Portrait) */}
       <PageHero
         massiveTitle="MY LIFE"
         leftDescriptors={["Rebel", "Self-Taught", "MVP Builder", "Educator"]}
@@ -52,7 +75,7 @@ export default function LifePage() {
 
       {/* 8. NEXT CHAPTER TRANSITION: CHAPTER 02 / MY LOVES */}
       <NextChapter
-        href="/loves"
+        href="/loves/"
         chapterNumber="02"
         chapterTitle="MY LOVES"
         summary="The craft, motion disciplines, and mechanical obsessions that fuel my creative engine every single day."

@@ -12,76 +12,86 @@ const RHYME_QUOTE =
 const INLINE_AFTER_INDEX = 11;
 
 export const LifeRhymeSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const quoteMarkRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLSpanElement>(null);
   const stripImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const section = sectionRef.current;
+    if (!section) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Drifting quotation mark in background
-    if (quoteMarkRef.current) {
-      gsap.fromTo(
-        quoteMarkRef.current,
-        { xPercent: 25 },
-        {
-          xPercent: -25,
-          ease: "none",
-          scrollTrigger: {
-            trigger: quoteMarkRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
-    }
-
-    // Growing inline visual capsule
-    if (stripRef.current) {
-      gsap.fromTo(
-        stripRef.current,
-        { width: 28 },
-        {
-          width: () => stripRef.current!.dataset.fullWidth || "180px",
-          ease: "none",
-          scrollTrigger: {
-            trigger: stripRef.current,
-            start: "top 85%",
-            end: "top 40%",
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-            onRefreshInit: () => {
-              const el = stripRef.current!;
-              gsap.set(el, { clearProps: "width" });
-              el.dataset.fullWidth = String(el.offsetWidth);
+    const ctx = gsap.context(() => {
+      // Drifting quotation mark in background
+      if (quoteMarkRef.current) {
+        gsap.fromTo(
+          quoteMarkRef.current,
+          { xPercent: 25 },
+          {
+            xPercent: -25,
+            ease: "none",
+            scrollTrigger: {
+              trigger: quoteMarkRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
             },
-          },
-        }
-      );
-    }
+          }
+        );
+      }
 
-    if (stripImgRef.current) {
-      gsap.fromTo(
-        stripImgRef.current,
-        { filter: "grayscale(1) contrast(1.2)" },
-        {
-          filter: "grayscale(0) contrast(1)",
-          ease: "none",
-          scrollTrigger: {
-            trigger: stripRef.current,
-            start: "top 80%",
-            end: "top 35%",
-            scrub: 0.6,
-          },
-        }
-      );
-    }
+      // Growing inline visual capsule
+      if (stripRef.current) {
+        gsap.fromTo(
+          stripRef.current,
+          { width: 28 },
+          {
+            width: () => stripRef.current!.dataset.fullWidth || "180px",
+            ease: "none",
+            scrollTrigger: {
+              trigger: stripRef.current,
+              start: "top 85%",
+              end: "top 40%",
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+              onRefreshInit: () => {
+                const el = stripRef.current!;
+                gsap.set(el, { clearProps: "width" });
+                el.dataset.fullWidth = String(el.offsetWidth);
+              },
+            },
+          }
+        );
+      }
+
+      if (stripImgRef.current) {
+        gsap.fromTo(
+          stripImgRef.current,
+          { filter: "grayscale(1) contrast(1.2)" },
+          {
+            filter: "grayscale(0) contrast(1)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: stripRef.current,
+              start: "top 80%",
+              end: "top 35%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+    }, section);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section className="py-20 sm:py-32 px-6 sm:px-12 bg-[var(--bg-canvas)] border-t border-[var(--text-main)]/15 transition-colors duration-300 relative overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="py-20 sm:py-32 px-5 sm:px-12 bg-[var(--bg-canvas)] border-t border-[var(--text-main)]/15 transition-colors duration-300 relative overflow-hidden"
+    >
       <div className="max-w-[1920px] mx-auto">
         {/* Section Tag */}
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#F10000] font-bold mb-8">
@@ -105,8 +115,8 @@ export const LifeRhymeSection: React.FC = () => {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     ref={stripImgRef}
-                    src="/assets/6479e44f2ab26c7006f90e17_Frame.webp"
-                    alt="Hamzah observation frame"
+                    src="/assets/editorial/hamzah-life-capsule.webp"
+                    alt="Monochrome editorial still-life frame representing focused design craft"
                     className="w-full h-full object-cover"
                   />
                 </span>

@@ -16,28 +16,34 @@ export default function PreviewSandboxPage() {
     CASE_STUDIES_DATA[0];
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white font-mono antialiased selection:bg-[#f10000] selection:text-white pb-32">
-      {/* Top Banner Warning: Preview Route */}
-      <div className="border-b border-white/10 bg-[#0e0e0e] px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] font-mono antialiased selection:bg-[#f10000] selection:text-white pt-[84px] sm:pt-[96px] pb-32 transition-colors duration-300">
+      {/* Adaptive backdrop strip behind fixed global Navbar */}
+      <div
+        className="fixed top-0 inset-x-0 h-[84px] sm:h-[96px] bg-[var(--bg-canvas)]/90 backdrop-blur-md border-b border-[var(--text-main)]/10 z-40 pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Top Banner Warning: Preview Route — placed safely below fixed global Navbar */}
+      <div className="border-b border-[var(--text-main)]/15 bg-[var(--text-main)]/[0.03] px-4 sm:px-8 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#f10000] animate-pulse" />
-          <span className="font-bold text-white tracking-wider">
+          <span className="font-bold text-[var(--text-main)] tracking-wider">
             [INTERNAL_SANDBOX_PREVIEW]
           </span>
-          <span className="text-white/40 hidden sm:inline">
-            // Won J You Swiss Brutalist Components Validation
+          <span className="text-[var(--text-muted)] hidden sm:inline">
+            {"//"} Swiss Brutalist Components Validation
           </span>
         </div>
         <div className="flex items-center gap-4 text-[11px]">
           <Link
             href="/"
-            className="text-white/60 hover:text-white underline underline-offset-4"
+            className="text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4"
           >
             ← Return to Home
           </Link>
           <Link
-            href="/work"
-            className="text-white/60 hover:text-white underline underline-offset-4"
+            href="/work/"
+            className="text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4"
           >
             View Work Index
           </Link>
@@ -45,27 +51,27 @@ export default function PreviewSandboxPage() {
       </div>
 
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 space-y-16">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 space-y-16">
         {/* Header & Project Selector */}
-        <div className="border border-white/10 bg-[#0c0c0c] p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-6">
+        <div className="border border-[var(--text-main)]/15 bg-[var(--text-main)]/[0.02] p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--text-main)]/15 pb-6 mb-6">
             <div>
               <div className="text-[#f10000] text-xs font-bold uppercase tracking-widest mb-1">
                 EXPERIMENTAL CASE STUDY HARNESS
               </div>
-              <h1 className="text-2xl sm:text-4xl font-sans font-bold text-white tracking-tight">
-                Case Study Progress & Interaction Preview
+              <h1 className="text-2xl sm:text-4xl font-sans font-bold text-[var(--text-main)] tracking-tight">
+                Case Study Progress &amp; Interaction Preview
               </h1>
             </div>
 
             {/* Project Switcher Tabs */}
-            <div className="flex items-center gap-2 bg-[#080808] p-1 border border-white/10">
+            <div className="flex items-center gap-2 bg-[var(--bg-canvas)] p-1 border border-[var(--text-main)]/15">
               <button
                 onClick={() => setSelectedProjectId("laju-pos")}
                 className={`px-3 py-1.5 text-xs uppercase transition-all ${
                   selectedProjectId === "laju-pos"
-                    ? "bg-white text-black font-bold"
-                    : "text-white/60 hover:text-white"
+                    ? "bg-[var(--text-main)] text-[var(--bg-canvas)] font-bold"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >
                 LAJU POS
@@ -74,8 +80,8 @@ export default function PreviewSandboxPage() {
                 onClick={() => setSelectedProjectId("maioffice")}
                 className={`px-3 py-1.5 text-xs uppercase transition-all ${
                   selectedProjectId === "maioffice"
-                    ? "bg-white text-black font-bold"
-                    : "text-white/60 hover:text-white"
+                    ? "bg-[var(--text-main)] text-[var(--bg-canvas)] font-bold"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >
                 MAIOFFICE AI
@@ -85,21 +91,21 @@ export default function PreviewSandboxPage() {
 
           {/* Project Quick Specs Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-            <div className="border-l border-white/10 pl-3">
-              <span className="text-white/40 block text-[10px] uppercase">CLIENT</span>
-              <span className="font-bold text-white">{project.client}</span>
+            <div className="border-l border-[var(--text-main)]/15 pl-3">
+              <span className="text-[var(--text-muted)] block text-[10px] uppercase">CLIENT</span>
+              <span className="font-bold text-[var(--text-main)]">{project.client}</span>
             </div>
-            <div className="border-l border-white/10 pl-3">
-              <span className="text-white/40 block text-[10px] uppercase">ROLE</span>
-              <span className="font-bold text-white">{project.role || "Lead Designer"}</span>
+            <div className="border-l border-[var(--text-main)]/15 pl-3">
+              <span className="text-[var(--text-muted)] block text-[10px] uppercase">ROLE</span>
+              <span className="font-bold text-[var(--text-main)]">{project.role || "Lead Designer"}</span>
             </div>
-            <div className="border-l border-white/10 pl-3">
-              <span className="text-white/40 block text-[10px] uppercase">TIMELINE</span>
-              <span className="font-bold text-white">{project.timeline || "Sprint"}</span>
+            <div className="border-l border-[var(--text-main)]/15 pl-3">
+              <span className="text-[var(--text-muted)] block text-[10px] uppercase">TIMELINE</span>
+              <span className="font-bold text-[var(--text-main)]">{project.timeline || "Sprint"}</span>
             </div>
-            <div className="border-l border-white/10 pl-3">
-              <span className="text-white/40 block text-[10px] uppercase">YEAR</span>
-              <span className="font-bold text-white">{project.year}</span>
+            <div className="border-l border-[var(--text-main)]/15 pl-3">
+              <span className="text-[var(--text-muted)] block text-[10px] uppercase">YEAR</span>
+              <span className="font-bold text-[var(--text-main)]">{project.year}</span>
             </div>
           </div>
         </div>
@@ -108,12 +114,12 @@ export default function PreviewSandboxPage() {
         <section className="space-y-4">
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
-              <span className="text-[#f10000] font-bold">01 //</span>
-              <span className="uppercase tracking-widest text-white/80">
+              <span className="text-[#f10000] font-bold">01 {"//"}</span>
+              <span className="uppercase tracking-widest text-[var(--text-main)]/80">
                 COMPONENT: DEVICE_FRAME_VIEWER
               </span>
             </div>
-            <span className="text-white/40 text-[10px]">
+            <span className="text-[var(--text-muted)] text-[10px]">
               [RESPONSIVE VIEWPORT MOCKUP]
             </span>
           </div>
@@ -131,12 +137,12 @@ export default function PreviewSandboxPage() {
           <section className="space-y-4">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-[#f10000] font-bold">02 //</span>
-                <span className="uppercase tracking-widest text-white/80">
+                <span className="text-[#f10000] font-bold">02 {"//"}</span>
+                <span className="uppercase tracking-widest text-[var(--text-main)]/80">
                   COMPONENT: METRICS_COUNT_UP
                 </span>
               </div>
-              <span className="text-white/40 text-[10px]">
+              <span className="text-[var(--text-muted)] text-[10px]">
                 [ANIMATED EMPIRICAL OUTCOMES]
               </span>
             </div>
@@ -153,12 +159,12 @@ export default function PreviewSandboxPage() {
           <section className="space-y-4">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-[#f10000] font-bold">03 //</span>
-                <span className="uppercase tracking-widest text-white/80">
+                <span className="text-[#f10000] font-bold">03 {"//"}</span>
+                <span className="uppercase tracking-widest text-[var(--text-main)]/80">
                   COMPONENT: PROCESS_STEPPER
                 </span>
               </div>
-              <span className="text-white/40 text-[10px]">
+              <span className="text-[var(--text-muted)] text-[10px]">
                 [INTERACTIVE 5-PHASE SPRINT BREAKDOWN]
               </span>
             </div>
@@ -172,12 +178,12 @@ export default function PreviewSandboxPage() {
           <section className="space-y-4">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-[#f10000] font-bold">04 //</span>
-                <span className="uppercase tracking-widest text-white/80">
+                <span className="text-[#f10000] font-bold">04 {"//"}</span>
+                <span className="uppercase tracking-widest text-[var(--text-main)]/80">
                   COMPONENT: DESIGN_GALLERY
                 </span>
               </div>
-              <span className="text-white/40 text-[10px]">
+              <span className="text-[var(--text-muted)] text-[10px]">
                 [CLICK TO EXPAND HIGH-RES LIGHTBOX]
               </span>
             </div>
@@ -187,23 +193,23 @@ export default function PreviewSandboxPage() {
         )}
 
         {/* Bottom CTA to dedicated route */}
-        <div className="border border-white/10 bg-[#0c0c0c] p-8 text-center space-y-4">
+        <div className="border border-[var(--text-main)]/15 bg-[var(--text-main)]/[0.02] p-8 text-center space-y-4">
           <div className="text-[10px] text-[#f10000] uppercase tracking-widest font-bold">
-            NEXT STEP // INTEGRATION CONFIRMATION
+            NEXT STEP {"//"} INTEGRATION CONFIRMATION
           </div>
-          <h2 className="text-2xl font-sans font-bold text-white">
+          <h2 className="text-2xl font-sans font-bold text-[var(--text-main)]">
             Ready to review live on mobile and desktop?
           </h2>
-          <p className="text-xs text-white/60 max-w-lg mx-auto font-sans leading-relaxed">
+          <p className="text-xs text-[var(--text-muted)] max-w-lg mx-auto font-sans leading-relaxed">
             All 4 components are engineered strictly without heavy third-party CSS bloat,
             fully compatible with Next.js static site generation and zero hydration errors.
           </p>
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href={`/work/${project.id}`}
-              className="px-6 py-3 bg-white text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#f10000] hover:text-white transition-colors"
+              href={`/work/${project.id}/`}
+              className="px-6 py-3 bg-[var(--text-main)] text-[var(--bg-canvas)] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#f10000] hover:text-white transition-colors"
             >
-              Open Dedicated /work/{project.id} Page →
+              Open Dedicated /work/{project.id}/ Page →
             </Link>
           </div>
         </div>

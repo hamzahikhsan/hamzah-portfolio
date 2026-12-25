@@ -1,244 +1,39 @@
-"use client";
+import type { Metadata } from "next";
+import { HomeClient } from "@/components/HomeClient";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { Hero } from "@/components/Hero";
-import { PathSection } from "@/components/PathSection";
-import { Manifesto } from "@/components/Manifesto";
-import { NextChapter } from "@/components/motion/NextChapter";
-import { Footer } from "@/components/Footer";
-import InfiniteProjectGallery from "@/components/gallery/InfiniteProjectGallery";
-import { TiltCard } from "@/components/motion/TiltCard";
-import { Magnetic } from "@/components/motion/Magnetic";
-import { Reveal } from "@/components/motion/Reveal";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-
-const CLIENT_LOGOS = [
-  { name: "BBPVP Bekasi Kemnaker", src: "/assets/partner-logos/bbpvp-kemnaker.svg" },
-  { name: "Bina Insan Berdaya", src: "/assets/partner-logos/bina-insan-berdaya.svg" },
-  { name: "Eduprima", src: "/assets/partner-logos/eduprima.svg" },
-  { name: "SMK IDN Bogor", src: "/assets/partner-logos/smk-idn.svg" },
-  { name: "MAIA Digital", src: "/assets/partner-logos/maia-digital.svg" },
-  { name: "Pustaka Al-Wadi", src: "/assets/partner-logos/pustaka-alwadi.svg" },
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "Hamzah bridges the elusive gap between aesthetic precision and production-ready code. His work on MAIA's autonomous workspace drove our usability score to 6.1 / 7.0 with an interface that feels lightning-fast and effortless.",
-    name: "Lead Product Architect",
-    title: "MAIA Digital Network Labs",
-    image: "/assets/hamzah-formal-crop.webp",
+export const metadata: Metadata = {
+  title: {
+    absolute: "Hamzah Ikhsan — Rebel • Disruptor • Product Designer",
   },
-  {
-    quote:
-      "Instruktur yang sangat disiplin dalam metodologi design-to-code dan AI. Berhasil membimbing puluhan peserta pelatihan dari nol hingga mampu memproduksi portofolio berstandar industri dan siap kerja.",
-    name: "Pengelola Program Vokasi",
-    title: "TMT BBPVP Kemnaker Bekasi",
-    image: "/assets/6479e6e60a8a2d1ae71f6c00_student.webp",
+  description:
+    "Portfolio of Hamzah Ikhsan, Product Designer & Design-to-Code Engineer in Indonesia shipping Next.js MVPs, Figma systems, and 3D web experiences.",
+  alternates: {
+    canonical: "https://hamzahikhsan.my.id/",
   },
-];
+  openGraph: {
+    title: "Hamzah Ikhsan — Rebel • Disruptor • Product Designer",
+    description:
+      "Portfolio of Hamzah Ikhsan, Product Designer & Design-to-Code Engineer in Indonesia shipping Next.js MVPs, Figma systems, and 3D web experiences.",
+    url: "https://hamzahikhsan.my.id/",
+    type: "website",
+    images: [
+      {
+        url: "/assets/editorial/hamzah-life-capsule.webp",
+        width: 1280,
+        height: 720,
+        alt: "Hamzah Ikhsan — Product Designer and Design-to-Code Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hamzah Ikhsan — Rebel • Disruptor • Product Designer",
+    description:
+      "Portfolio of Hamzah Ikhsan, Product Designer & Design-to-Code Engineer in Indonesia shipping Next.js MVPs, Figma systems, and 3D web experiences.",
+    images: ["/assets/editorial/hamzah-life-capsule.webp"],
+  },
+};
 
 export default function HomePage() {
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
-
-  return (
-    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] transition-colors duration-300">
-      {/* 1. HERO SECTION (1:1 with Won J You: Z-10 Red Name, Z-20 Alpha Portrait, Z-30 Titles) */}
-      <Hero />
-
-      {/* 2. AMBIENT CONTINUOUS TICKER MARQUEE */}
-      <div className="w-full overflow-hidden border-y border-[var(--text-main)]/15 py-4 bg-[var(--bg-canvas)]">
-        <div className="flex whitespace-nowrap animate-ticker-left select-none">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <span
-              key={i}
-              className="inline-flex items-center text-xs sm:text-sm font-medium tracking-widest uppercase text-[var(--text-muted)] mx-6"
-            >
-              <span>HAMZAH IKHSAN</span>
-              <span className="mx-4 text-[#F10000]">&bull;</span>
-              <span>DESIGN ENGINEER</span>
-              <span className="mx-4 text-[#F10000]">&bull;</span>
-              <span>SWISS BRUTALIST</span>
-              <span className="mx-4 text-[#F10000]">&bull;</span>
-              <span>10-DAY DESIGN-TO-CODE SPRINT</span>
-              <span className="mx-4 text-[#F10000]">&bull;</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* 3. SECTION: CREATING MY OWN PATH (1:1 with Won J You .section.is--home-quoute & .road) */}
-      <PathSection />
-
-      {/* 4. SECTION: CHALLENGER OF CONVENTIONAL WISDOM (Single, Deduplicated) */}
-      <section className="py-24 sm:py-36 px-6 sm:px-12 bg-[var(--bg-canvas)] border-t border-[var(--text-main)]/15 transition-colors duration-300">
-        <div className="max-w-[1920px] mx-auto">
-          {/* Headline */}
-          <div className="mb-16 sm:mb-24">
-            <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-5xl sm:text-7xl md:text-8xl lg:text-[9.5vw] font-bold uppercase tracking-tight leading-[0.85]">
-              <Reveal variant="mask" y={80}>
-                <span className="stroke block">CHALLENGER OF</span>
-              </Reveal>
-              <Reveal variant="mask" y={80} delay={0.1}>
-                <span className="text-[var(--text-main)] block">CONVENTIONAL</span>
-              </Reveal>
-              <Reveal variant="mask" y={80} delay={0.2}>
-                <span className="text-[#F10000] block">WISDOM</span>
-              </Reveal>
-            </h2>
-          </div>
-
-          {/* 2 Side-by-Side Candid Images with 3D Tilt & Parallax */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
-            <TiltCard maxTilt={5}>
-              <div className="relative aspect-[4/5] w-full overflow-hidden filter grayscale contrast-110 hover:grayscale-0 transition-all duration-500 shadow-xl cursor-pointer group">
-                <img
-                  src="/assets/64a5e4ff9e98db9ca017676d_whiteboard_2x.webp"
-                  alt="Studio system architecture and exploration"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-            </TiltCard>
-            <TiltCard maxTilt={5}>
-              <div className="relative aspect-[4/5] w-full overflow-hidden filter grayscale contrast-110 hover:grayscale-0 transition-all duration-500 shadow-xl cursor-pointer group">
-                <img
-                  src="/assets/6479e6e60a8a2d1ae71f6c00_student.webp"
-                  alt="Hands-on vocational mentoring and production sprints"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-            </TiltCard>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. SECTION: LIVE BY PRINCIPLES (1:1 with Won J You: Clean List + Glyphs) */}
-      <Manifesto />
-
-      {/* 6. SECTION: EXPERIENCE YOU CAN TRUST & REAL PARTNER LOGOS */}
-      <section className="py-24 sm:py-36 px-6 sm:px-12 bg-[var(--bg-canvas)] border-t border-[var(--text-main)]/15 transition-colors duration-300">
-        <div className="max-w-[1920px] mx-auto">
-          <div className="mb-12">
-            <span className="text-xs sm:text-sm uppercase tracking-widest text-[#F10000] font-semibold block mb-2">
-              &mdash; Experience You Can Trust
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-main)] font-['Right_Grotesk',Impact,sans-serif] uppercase">
-              Partnering with Forward-Thinking Teams
-            </h2>
-          </div>
-
-          {/* Client Logos Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8 items-center py-12 border-y border-[var(--text-main)]/15">
-            {CLIENT_LOGOS.map((client) => (
-              <div
-                key={client.name}
-                className="flex items-center justify-center p-4 opacity-70 hover:opacity-100 transition-opacity filter invert-0 dark:invert"
-                title={client.name}
-              >
-                <img
-                  src={client.src}
-                  alt={client.name}
-                  className="h-10 w-auto object-contain"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. SECTION: TESTIMONIALS (With Red Block Feature & Slider) */}
-      <section className="py-24 sm:py-36 px-6 sm:px-12 bg-[var(--bg-canvas)] border-t border-[var(--text-main)]/15 transition-colors duration-300">
-        <div className="max-w-[1920px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 items-center">
-          {/* Left: Testimonial Portrait with Red Backdrop */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[4/5] w-full max-w-md mx-auto">
-              {/* Solid Red Block Behind Image */}
-              <div
-                className="absolute inset-0 bg-[#F10000] -translate-x-3 -translate-y-3 z-0"
-                aria-hidden="true"
-              />
-              <img
-                src={TESTIMONIALS[activeTestimonial].image}
-                alt={TESTIMONIALS[activeTestimonial].name}
-                className="relative z-10 w-full h-full object-cover filter grayscale contrast-110"
-              />
-            </div>
-          </div>
-
-          {/* Right: Quote, Author, and Navigation */}
-          <div className="lg:col-span-7 space-y-8">
-            <div className="text-xs uppercase tracking-widest text-[#F10000] font-bold">
-              [ VERIFIED STAKEHOLDER ENDORSEMENT 0{activeTestimonial + 1} / 0{TESTIMONIALS.length} ]
-            </div>
-
-            <blockquote className="text-2xl sm:text-3xl md:text-4xl font-light text-[var(--text-main)] leading-snug">
-              &ldquo;{TESTIMONIALS[activeTestimonial].quote}&rdquo;
-            </blockquote>
-
-            <div className="pt-4 border-t border-[var(--text-main)]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div>
-                <div className="text-xl font-bold text-[var(--text-main)]">
-                  {TESTIMONIALS[activeTestimonial].name}
-                </div>
-                <div className="text-sm text-[var(--text-muted)] font-mono">
-                  {TESTIMONIALS[activeTestimonial].title}
-                </div>
-              </div>
-
-              {/* Slider Controls */}
-              <div className="flex items-center gap-3">
-                <Magnetic strength={0.4} radius={50}>
-                  <button
-                    onClick={() =>
-                      setActiveTestimonial((prev) =>
-                        prev === 0 ? TESTIMONIALS.length - 1 : prev - 1
-                      )
-                    }
-                    aria-label="Previous Testimonial"
-                    className="w-12 h-12 rounded-full border border-[var(--text-main)]/30 hover:border-[#F10000] hover:text-[#F10000] flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ArrowLeft className="w-5 h-5" />
-                  </button>
-                </Magnetic>
-                <Magnetic strength={0.4} radius={50}>
-                  <button
-                    onClick={() =>
-                      setActiveTestimonial((prev) =>
-                        prev === TESTIMONIALS.length - 1 ? 0 : prev + 1
-                      )
-                    }
-                    aria-label="Next Testimonial"
-                    className="w-12 h-12 rounded-full border border-[var(--text-main)]/30 hover:border-[#F10000] hover:text-[#F10000] flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ArrowRight className="w-5 h-5" />
-                  </button>
-                </Magnetic>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7b. VISUAL ARCHIVE (Infinite 3D Gallery) */}
-      <InfiniteProjectGallery
-        variant="ambient"
-        index="04"
-        title="THE VISUAL ARCHIVE"
-        subtitle="DRIFT THROUGH RAW ARTIFACTS — UI SCREENS, 3D RENDERS, BRAND WORK. ENDLESS FIELD, REAL PROJECTS."
-      />
-
-      {/* 8. NEXT CHAPTER CTA (Huge NEXT / CHAPTER with red flood hover) */}
-      <NextChapter
-        href="/work"
-        chapterNumber="01"
-        chapterTitle="SELECTED WORKS"
-        summary="Deep dive into interactive 3D e-commerce, high-velocity booking engines, autonomous AI SaaS, and 10-day MVP production sprints."
-      />
-
-      {/* 9. SIGNATURE FOOTER */}
-      <Footer />
-    </main>
-  );
+  return <HomeClient />;
 }

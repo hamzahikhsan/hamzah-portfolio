@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Love what you do">
+  <title>01 — Love what you do</title>
+  <style>
+    .g-s { stroke: var(--glyph-ink, var(--text-main, #767676)); }
+    .g-a { fill: #F10000; }
+  </style>
+  <!-- Swiss registration corners -->
+  <path class="g-s" d="M6 12V6H12M58 52V58H52" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Constructivist angular heart -->
+  <path class="g-s" d="M32 54L10 32V20L18 12H26L32 18L38 12H46L54 20V32L32 54Z" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Horizontal axis ticks -->
+  <path class="g-s" d="M10 32H18M46 32H54" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <!-- Focal passion core -->
+  <polygon class="g-a" points="32,23 41,32 32,41 23,32" fill="#F10000"/>
+</svg>

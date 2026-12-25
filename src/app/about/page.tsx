@@ -1,11 +1,34 @@
-"use client";
-
+import type { Metadata } from "next";
 import React from "react";
 import { Framework } from "@/components/Framework";
 import { Metrics } from "@/components/Metrics";
 import { NextChapter } from "@/components/motion/NextChapter";
 import { Footer } from "@/components/Footer";
 import { Check, Code2, Palette, Server, GraduationCap } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: { absolute: "About — Hamzah Ikhsan" },
+  description:
+    "Background, technical stack, Google UX & Skilvul certifications, and verified track record of Hamzah Ikhsan—Product Designer and MVP Engineer.",
+  alternates: {
+    canonical: "https://hamzahikhsan.my.id/about/",
+  },
+  openGraph: {
+    title: "About — Hamzah Ikhsan",
+    description:
+      "Background, technical stack, Google UX & Skilvul certifications, and verified track record of Hamzah Ikhsan—Product Designer and MVP Engineer.",
+    url: "https://hamzahikhsan.my.id/about/",
+    type: "profile",
+    images: [{ url: "/assets/editorial/hamzah-vocational-class.webp", width: 1280, height: 800 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About — Hamzah Ikhsan",
+    description:
+      "Background, technical stack, Google UX & Skilvul certifications, and verified track record of Hamzah Ikhsan—Product Designer and MVP Engineer.",
+    images: ["/assets/editorial/hamzah-vocational-class.webp"],
+  },
+};
 
 const TOOLKIT = [
   {
@@ -47,7 +70,7 @@ export default function AboutPage() {
       <section className="px-6 sm:px-12 pb-16 sm:pb-24 border-b border-[var(--text-main)]/15">
         <div className="max-w-[1920px] mx-auto">
           <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[#F10000] font-bold mb-6">
-            <span>[ CHAPTER 02 / STORY &amp; ETHOS ]</span>
+            <span>[ PROFILE // STORY &amp; ETHOS ]</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -188,7 +211,7 @@ export default function AboutPage() {
                   Google UX Design Specialization
                 </h4>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-3">
-                  Comprehensive 7-course professional certificate covering end-to-end UX research, wireframing, high-fidelity prototypes, and usability testing.
+                  7-course professional certificate covering end-to-end UX research, wireframing, high-fidelity prototypes, and usability testing.
                 </p>
                 <span className="text-[11px] font-mono text-[var(--text-muted)]">
                   CREDENTIAL ID: <code className="text-[var(--text-main)]">6SGA6OKODWIF</code>
@@ -219,8 +242,8 @@ export default function AboutPage() {
 
       {/* Next Chapter CTA: THOUGHTS */}
       <NextChapter
-        href="/thoughts"
-        chapterNumber="03"
+        href="/thoughts/"
+        chapterNumber="04"
         chapterTitle="THOUGHTS &amp; ESSAYS"
         summary="Editorial essays on why speed is an architectural feature, code literacy for designers, and scalable usability metrics."
       />

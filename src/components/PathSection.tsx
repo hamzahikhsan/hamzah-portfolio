@@ -8,7 +8,7 @@ import { TiltCard } from "@/components/motion/TiltCard";
 import { Reveal } from "@/components/motion/Reveal";
 
 const QUOTE = "Do not follow where the path may lead. Go instead where there is no path and leave a trail.";
-// index of the word "lead." — the photo strip sits right after it (same place as Won J You)
+// index of the word "lead." — the photo strip sits right after it
 const STRIP_AFTER_INDEX = 7;
 
 export const PathSection: React.FC = () => {
@@ -148,9 +148,9 @@ export const PathSection: React.FC = () => {
       <div className="max-w-[1720px] mx-auto">
         {/* Massive Display Headline — each line wipes in */}
         <div className="mb-8 sm:mb-16">
-          <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-4xl sm:text-7xl md:text-8xl lg:text-[9.5vw] font-bold uppercase tracking-tight leading-[0.88]">
+          <h2 className="font-['Right_Grotesk',Impact,sans-serif] text-[13vw] sm:text-7xl md:text-8xl lg:text-[9.5vw] font-bold uppercase tracking-tight leading-[0.88]">
             <Reveal variant="mask" y={80}>
-              <span className="text-[#F10000] block">CREATING MY.</span>
+              <span className="text-[#F10000] block">CREATING MY</span>
             </Reveal>
             <Reveal variant="mask" y={80} delay={0.12}>
               <span className="stroke block">OWN PATH</span>
@@ -175,8 +175,8 @@ export const PathSection: React.FC = () => {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     ref={stripImgRef}
-                    src="/assets/644cfbdabc0ae1d3280af086_Quoute_Img.jpg"
-                    alt="Candid film frames"
+                    src="/assets/editorial/hamzah-quote-strip.webp"
+                    alt="Monochrome editorial workspace strip showing a designer at a desk"
                     className="w-full h-full object-cover"
                   />
                 </span>
@@ -208,13 +208,14 @@ export const PathSection: React.FC = () => {
             <TiltCard maxTilt={4}>
               <div
                 ref={studioWrapRef}
-                className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--text-main)]/15 filter grayscale contrast-110 hover:grayscale-0 transition-[filter] duration-500 shadow-md"
+                data-cursor="VIEW"
+                className="relative aspect-[4/5] w-full overflow-hidden border border-[var(--text-main)]/15 filter grayscale contrast-110 hover:grayscale-0 transition-[filter] duration-500 shadow-md"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   ref={studioImgRef}
-                  src="/assets/64a5e5bea4914750bddf9387_www.webp"
-                  alt="Hamzah at whiteboard sketching systems"
+                  src="/assets/editorial/hamzah-studio-road.webp"
+                  alt="Conceptual monochrome illustration of a minimalist design studio desk"
                   className="w-full h-full object-cover will-change-transform"
                 />
               </div>
@@ -226,7 +227,7 @@ export const PathSection: React.FC = () => {
               I’m an independent product designer and design-to-code sprint specialist who fell in love with digital craftsmanship, systems architecture, and the raw beauty of Swiss editorial typography.
             </p>
             <p className="bio-p">
-              My work bridges the dangerous chasm between static Figma mockups and production software. Having built <strong className="text-[var(--text-main)]">MAIOFFICE</strong> (6.1/7 SEQ, 9.7 NPS) and <strong className="text-[var(--text-main)]">LAJU POS</strong>, I focus on turning complex workflows into effortless, tactile experiences.
+              My work closes the handoff gap between static Figma mockups and production software. Having built <strong className="text-[var(--text-main)]">MAIOFFICE</strong> (6.1/7 SEQ, 9.7 NPS) and <strong className="text-[var(--text-main)]">LAJU POS</strong>, I focus on turning complex workflows into effortless, tactile experiences.
             </p>
             <p className="bio-p">
               Beyond commercial builds, I lead vocational UI/UX training across 5 bootcamps and government institutes—empowering over 100 young designers to write code, respect typography, and create their own trail.

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
-interface TiltCardProps {
+export interface TiltCardProps {
   children: React.ReactNode;
   className?: string;
   maxTilt?: number;
@@ -16,11 +16,29 @@ export const TiltCard: React.FC<TiltCardProps> = ({
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const card = cardRef.current;
+    return () => {
+      if (card) {
+        gsap.killTweensOf(card);
+      }
+    };
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;
     if (!card) return;
+    if (
+      typeof window !== "undefined" &&
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        window.matchMedia("(pointer: coarse)").matches)
+    ) {
+      return;
+    }
 
     const rect = card.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
@@ -36,6 +54,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
       transformPerspective: 1000,
       duration: 0.3,
       ease: "power2.out",
+      overwrite: "auto",
     });
   };
 
@@ -48,6 +67,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
       rotateY: 0,
       duration: 0.6,
       ease: "power2.out",
+      overwrite: "auto",
     });
   };
 

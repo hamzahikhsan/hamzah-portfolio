@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
-interface MagneticProps {
+export interface MagneticProps {
   children: React.ReactElement;
   strength?: number;
   radius?: number;
@@ -18,9 +18,27 @@ export const Magnetic: React.FC<MagneticProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const el = containerRef.current;
+    return () => {
+      if (el) {
+        gsap.killTweensOf(el);
+      }
+    };
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const { left, top, width, height } = containerRef.current.getBoundingClientRect();
+    const el = containerRef.current;
+    if (!el) return;
+    if (
+      typeof window !== "undefined" &&
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        window.matchMedia("(pointer: coarse)").matches)
+    ) {
+      return;
+    }
+
+    const { left, top, width, height } = el.getBoundingClientRect();
     const centerX = left + width / 2;
     const centerY = top + height / 2;
     const deltaX = e.clientX - centerX;
@@ -28,7 +46,7 @@ export const Magnetic: React.FC<MagneticProps> = ({
     const distance = Math.hypot(deltaX, deltaY);
 
     if (distance < radius) {
-      gsap.to(containerRef.current, {
+      gsap.to(el, {
         x: deltaX * strength,
         y: deltaY * strength,
         duration: 0.35,
@@ -41,8 +59,9 @@ export const Magnetic: React.FC<MagneticProps> = ({
   };
 
   const handleMouseLeave = () => {
-    if (!containerRef.current) return;
-    gsap.to(containerRef.current, {
+    const el = containerRef.current;
+    if (!el) return;
+    gsap.to(el, {
       x: 0,
       y: 0,
       duration: 0.8,
