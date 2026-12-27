@@ -1,256 +1,212 @@
 "use client";
 
 import React, { useEffect, useRef, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 
 export interface CustomCursorProps {
-  accentColor?: string;
   disableMagnetic?: boolean;
 }
 
+/** Only these add information next to the pointer; a plain link just grows the ring. */
+const LABELS: Record<string, string> = { VIEW: "View", PLAY: "Play", DRAG: "Drag" };
+
 const INTERACTIVE_SELECTOR =
-  "a, button, [role='button'], input, textarea, select, [data-cursor], [data-cursor-hover], [data-cursor-text], [data-cursor-magnetic]";
+  "a, button, [role='button'], label, summary, select, .cursor-pointer, [data-cursor], [data-cursor-hover], [data-cursor-text], [data-cursor-magnetic]";
+
+/** Where the native cursor is more useful than the custom one. */
+const NATIVE_SELECTOR =
+  "input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']), textarea, [contenteditable='true'], dialog[open]";
+
+const DESKTOP_QUERY = "(hover: hover) and (pointer: fine)";
 
 function subscribeToPointerMedia(callback: () => void): () => void {
-  if (typeof window === "undefined") return () => {};
-  const fineMq = window.matchMedia("(pointer: fine)");
-  const coarseMq = window.matchMedia("(pointer: coarse)");
-  const hoverMq = window.matchMedia("(hover: hover)");
-  fineMq.addEventListener("change", callback);
-  coarseMq.addEventListener("change", callback);
-  hoverMq.addEventListener("change", callback);
-  return () => {
-    fineMq.removeEventListener("change", callback);
-    coarseMq.removeEventListener("change", callback);
-    hoverMq.removeEventListener("change", callback);
-  };
+  const query = window.matchMedia(DESKTOP_QUERY);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
 }
 
-function getDesktopPointerSnapshot(): boolean {
-  if (typeof window === "undefined") return false;
-  const isCoarse = window.matchMedia("(pointer: coarse)").matches;
-  const isFine = window.matchMedia("(pointer: fine)").matches;
-  const canHover = window.matchMedia("(hover: hover)").matches;
-  return isFine && canHover && !isCoarse;
-}
+const getDesktopPointerSnapshot = () => window.matchMedia(DESKTOP_QUERY).matches;
+const getServerPointerSnapshot = () => false;
 
-function getServerPointerSnapshot(): boolean {
-  return false;
-}
-
-export const CustomCursor: React.FC<CustomCursorProps> = ({
-  accentColor = "#F10000",
-  disableMagnetic = false,
-}) => {
+export const CustomCursor: React.FC<CustomCursorProps> = ({ disableMagnetic = false }) => {
   const isFinePointer = useSyncExternalStore(
     subscribeToPointerMedia,
     getDesktopPointerSnapshot,
     getServerPointerSnapshot
   );
+  const pathname = usePathname();
 
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const resetRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     if (!isFinePointer) return;
 
-    const cursorEl = cursorRef.current;
-    const labelEl = labelRef.current;
-    if (!cursorEl || !labelEl) return;
+    const ring = ringRef.current;
+    const dot = dotRef.current;
+    const pill = pillRef.current;
+    if (!ring || !dot || !pill) return;
 
-    const isReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const speed = (seconds: number) => (reduced ? 0.001 : seconds);
 
     document.body.classList.add("custom-cursor-active");
+    gsap.set([ring, dot], { xPercent: -50, yPercent: -50 });
+    gsap.set([ring, dot, pill], { opacity: 0 });
 
-    let isVisible = false;
-    let isHovered = false;
-    let activeLabel = "";
+    const follow = (element: HTMLElement, duration: number) => ({
+      x: gsap.quickTo(element, "x", { duration: speed(duration), ease: "power3.out" }),
+      y: gsap.quickTo(element, "y", { duration: speed(duration), ease: "power3.out" }),
+    });
+    const ringTo = follow(ring, 0.28);
+    const pillTo = follow(pill, 0.16);
+    const setDotX = gsap.quickSetter(dot, "x", "px");
+    const setDotY = gsap.quickSetter(dot, "y", "px");
+
+    const state = { inside: false, native: false, hovered: false, pressed: false, label: "" };
     let magneticTarget: HTMLElement | null = null;
 
-    const ctx = gsap.context(() => {
-      gsap.set(cursorEl, {
-        x: -100,
-        y: -100,
-        xPercent: -50,
-        yPercent: -50,
-        width: 14,
-        height: 14,
-        opacity: 0,
-        scale: 1,
-        backgroundColor: "#FFFFFF",
+    const render = () => {
+      const visible = state.inside && !state.native;
+      const tween = { duration: speed(0.22), ease: "power3.out", overwrite: "auto" as const };
+
+      gsap.to(dot, { ...tween, opacity: visible ? 1 : 0, scale: state.hovered ? 0 : 1 }); // never cover the text
+      gsap.to(ring, {
+        ...tween,
+        opacity: visible ? (state.hovered ? 1 : 0.6) : 0,
+        scale: (state.hovered ? 1.45 : 1) * (state.pressed ? 0.8 : 1),
+        backgroundColor: state.hovered ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0)",
       });
-    }, cursorEl);
-
-    const moveDuration = isReducedMotion ? 0.01 : 0.22;
-    const quickX = gsap.quickTo(cursorEl, "x", {
-      duration: moveDuration,
-      ease: "power3.out",
-    });
-    const quickY = gsap.quickTo(cursorEl, "y", {
-      duration: moveDuration,
-      ease: "power3.out",
-    });
-
-    const applyVisualState = (hovered: boolean, label: string) => {
-      if (hovered === isHovered && label === activeLabel) return;
-      isHovered = hovered;
-      activeLabel = label;
-
-      const hasLabel = hovered && label.length > 0;
-      const targetSize = hasLabel ? (label.length > 5 ? 88 : 76) : hovered ? 44 : 14;
-
-      cursorEl.style.mixBlendMode = hovered ? "normal" : "difference";
-      labelEl.textContent = hasLabel ? label : "";
-
-      gsap.to(cursorEl, {
-        width: targetSize,
-        height: targetSize,
-        backgroundColor: hovered ? accentColor : "#FFFFFF",
-        duration: isReducedMotion ? 0.05 : 0.24,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-
-      gsap.to(labelEl, {
-        opacity: hasLabel ? 1 : 0,
-        scale: hasLabel ? 1 : 0.75,
-        duration: isReducedMotion ? 0.05 : 0.18,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
+      if (state.label) pill.textContent = state.label;
+      gsap.to(pill, { ...tween, opacity: visible && state.label ? 1 : 0, scale: state.label ? 1 : 0.8 });
     };
 
-    const setVisible = (visible: boolean) => {
-      if (visible === isVisible) return;
-      isVisible = visible;
-      gsap.to(cursorEl, {
-        opacity: visible ? 1 : 0,
-        duration: 0.18,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
+    const reset = () => {
+      magneticTarget = null;
+      Object.assign(state, { native: false, hovered: false, pressed: false, label: "" });
+      render();
     };
+    resetRef.current = reset;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      let targetX = e.clientX;
-      let targetY = e.clientY;
-
-      if (!isVisible) {
-        gsap.set(cursorEl, { x: targetX, y: targetY });
-        setVisible(true);
-      }
+    const handleMouseMove = (event: MouseEvent) => {
+      const { clientX: x, clientY: y } = event;
+      let ringX = x;
+      let ringY = y;
 
       if (!disableMagnetic && magneticTarget) {
         const rect = magneticTarget.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        targetX += (centerX - targetX) * 0.32;
-        targetY += (centerY - targetY) * 0.32;
+        ringX += (rect.left + rect.width / 2 - x) * 0.32;
+        ringY += (rect.top + rect.height / 2 - y) * 0.32;
       }
 
-      quickX(targetX);
-      quickY(targetY);
+      // The label sits beside the pointer and flips to the left near the right edge.
+      const pillX = x + 18 + pill.offsetWidth > window.innerWidth ? x - 18 - pill.offsetWidth : x + 18;
+      const pillY = y + 18;
+
+      setDotX(x);
+      setDotY(y);
+
+      if (!state.inside) {
+        state.inside = true;
+        ringTo.x(ringX, ringX);
+        ringTo.y(ringY, ringY);
+        pillTo.x(pillX, pillX);
+        pillTo.y(pillY, pillY);
+        render();
+        return;
+      }
+
+      ringTo.x(ringX);
+      ringTo.y(ringY);
+      pillTo.x(pillX);
+      pillTo.y(pillY);
     };
 
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
+    const handleMouseOver = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (!target?.closest) return;
 
       const interactive = target.closest<HTMLElement>(INTERACTIVE_SELECTOR);
-      if (!interactive) {
-        magneticTarget = null;
-        applyVisualState(false, "");
-        return;
-      }
+      const name = (
+        interactive?.getAttribute("data-cursor") ??
+        interactive?.getAttribute("data-cursor-text") ??
+        ""
+      ).toUpperCase();
+      const hovered = Boolean(interactive) && name !== "NONE";
 
-      const explicitCursor =
-        interactive.getAttribute("data-cursor") ??
-        interactive.getAttribute("data-cursor-text") ??
-        "";
-
-      if (explicitCursor.toLowerCase() === "none") {
-        magneticTarget = null;
-        applyVisualState(false, "");
-        return;
-      }
-
-      magneticTarget = interactive.hasAttribute("data-cursor-magnetic")
-        ? interactive
-        : null;
-
-      applyVisualState(true, explicitCursor.trim().toUpperCase());
+      magneticTarget = hovered && interactive?.hasAttribute("data-cursor-magnetic") ? interactive : null;
+      state.native = Boolean(target.closest(NATIVE_SELECTOR));
+      state.hovered = hovered;
+      state.label = hovered ? (LABELS[name] ?? "") : "";
+      render();
     };
 
-    const handleMouseDown = () => {
-      if (!isVisible) return;
-      gsap.to(cursorEl, {
-        scale: 0.84,
-        duration: 0.12,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
+    const setPressed = (pressed: boolean) => {
+      state.pressed = pressed;
+      render();
     };
-
-    const handleMouseUp = () => {
-      if (!isVisible) return;
-      gsap.to(cursorEl, {
-        scale: 1,
-        duration: 0.2,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    };
-
+    const handleMouseDown = () => setPressed(true);
+    const handleMouseUp = () => setPressed(false);
     const handleMouseLeave = () => {
-      magneticTarget = null;
-      applyVisualState(false, "");
-      setVisible(false);
-    };
-
-    const handleMouseEnter = () => {
-      setVisible(true);
+      state.inside = false;
+      render();
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("mouseover", handleMouseOver, { passive: true });
     window.addEventListener("mousedown", handleMouseDown, { passive: true });
     window.addEventListener("mouseup", handleMouseUp, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
+    document.documentElement.addEventListener("mouseleave", handleMouseLeave);
+    // A closing <dialog> does not fire mouseover, so restore the cursor here.
+    document.addEventListener("close", reset, true);
 
     return () => {
+      resetRef.current = () => {};
       document.body.classList.remove("custom-cursor-active");
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseover", handleMouseOver);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
-      ctx.revert();
+      document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
+      document.removeEventListener("close", reset, true);
+      gsap.killTweensOf([ring, dot, pill]);
     };
-  }, [accentColor, disableMagnetic, isFinePointer]);
+  }, [disableMagnetic, isFinePointer]);
 
-  if (!isFinePointer) {
-    return null;
-  }
+  // The hovered element is gone after navigating, so drop its hover state.
+  useEffect(() => {
+    resetRef.current();
+  }, [pathname]);
+
+  if (!isFinePointer) return null;
+
+  // Each part is its own fixed element: mix-blend-mode only reaches the page from
+  // outside a wrapper, which is what keeps the cursor visible on light and dark.
+  const layer = "pointer-events-none fixed left-0 top-0 z-[99999] opacity-0 will-change-transform";
 
   return (
-    <div
-      className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden"
-      aria-hidden="true"
-    >
+    <>
       <div
-        ref={cursorRef}
-        className="fixed top-0 left-0 rounded-full flex items-center justify-center select-none pointer-events-none will-change-transform"
-        style={{ mixBlendMode: "difference" }}
-      >
-        <span
-          ref={labelRef}
-          className="font-mono font-bold text-[10px] uppercase tracking-[0.2em] text-white text-center px-1 opacity-0 leading-none"
-        />
-      </div>
-    </div>
+        ref={ringRef}
+        aria-hidden="true"
+        data-cursor-part="ring"
+        className={`${layer} h-9 w-9 rounded-full border-[1.5px] border-white mix-blend-difference`}
+      />
+      <div
+        ref={dotRef}
+        aria-hidden="true"
+        data-cursor-part="dot"
+        className={`${layer} h-2 w-2 rounded-full bg-white mix-blend-difference`}
+      />
+      <div
+        ref={pillRef}
+        aria-hidden="true"
+        data-cursor-part="pill"
+        className={`${layer} select-none rounded-full bg-[#F10000] px-3 py-1 text-[13px] font-medium leading-none text-white`}
+      />
+    </>
   );
 };

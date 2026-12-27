@@ -8,12 +8,36 @@ export const ThemeToggle: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
 
+  // Where supported, the new theme spreads out in a circle from the switch.
+  const handleToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("startViewTransition" in document) || reduced) {
+      toggleTheme();
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    document
+      .startViewTransition(() => toggleTheme())
+      .ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 550, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+        );
+      })
+      .catch(() => {});
+  };
+
   return (
     <button
-      onClick={toggleTheme}
+      onClick={handleToggle}
       type="button"
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-      className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors duration-300 focus:outline-none focus:ring-1 focus:ring-[#F10000] cursor-pointer ${
+      className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors duration-300 before:absolute before:-inset-x-1 before:-inset-y-2.5 focus:outline-none focus:ring-1 focus:ring-[#F10000] cursor-pointer ${
         isDark ? "bg-[#1A1A1A] border border-[#333333]" : "bg-[#EAEAEA] border border-[#CCCCCC]"
       }`}
     >

@@ -78,7 +78,13 @@ body {
 
 .font-display {
   font-family: 'Right Grotesk', Impact, sans-serif;
-  letter-spacing: -0.018em;
+}
+
+/* The tall condensed face runs words together at tight tracking, so open it up */
+.font-display,
+[class*="Right_Grotesk"] {
+  letter-spacing: 0.008em;
+  word-spacing: 0.08em;
 }
 
 .font-sans-clean {
@@ -111,9 +117,12 @@ body {
 /* Hide default cursor on desktop when custom cursor is active */
 @media (pointer: fine) {
   body.custom-cursor-active,
-  body.custom-cursor-active a,
-  body.custom-cursor-active button {
+  body.custom-cursor-active * {
     cursor: none !important;
+  }
+
+  body.custom-cursor-active :is(input, textarea, select, [contenteditable="true"]) {
+    cursor: auto !important;
   }
 }
 
@@ -161,4 +170,139 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--red);
+}
+
+/* A modal dialog renders above the custom cursor, so give it the native one back */
+body.custom-cursor-active dialog[open],
+body.custom-cursor-active dialog[open] * {
+  cursor: auto !important;
+}
+
+body.custom-cursor-active dialog[open] button {
+  cursor: pointer !important;
+}
+
+/* Button hover: the fill sweeps in from the left and leaves to the right */
+.btn-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill, var(--text-main));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-fill:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn-fill:focus-visible {
+  color: var(--btn-fill-text, var(--bg-canvas));
+}
+
+@media (hover: hover) {
+  .btn-fill:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .btn-fill:hover {
+    color: var(--btn-fill-text, var(--bg-canvas));
+    border-color: var(--btn-fill, var(--text-main));
+  }
+}
+
+/* Underline that draws itself under a title when its card is hovered */
+.line-grow {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 3px no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .group:hover .line-grow {
+    background-size: 100% 3px;
+  }
+}
+
+.group:focus-visible .line-grow {
+  background-size: 100% 3px;
+}
+
+/* Theme switch is animated from ThemeToggle, so turn off the default cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-fill::before,
+  .line-grow {
+    transition: none;
+  }
+}
+
+/* Music player seek bar: a 4px line inside a 44px hit area */
+.player-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  background: linear-gradient(#F10000, #F10000) left center / var(--progress, 0%) 4px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--text-main) 20%, transparent), color-mix(in srgb, var(--text-main) 20%, transparent)) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+.player-seek:disabled { cursor: not-allowed; }
+.player-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 6px;
+  height: 18px;
+  background: #F10000;
+}
+.player-seek::-moz-range-thumb {
+  width: 6px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: #F10000;
+}
+.player-seek:disabled::-webkit-slider-thumb { opacity: 0; }
+.player-seek:disabled::-moz-range-thumb { opacity: 0; }
+
+/* Case study steps pile up while scrolling. Equal outer heights make the pile release as one. */
+@media (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .stack-step {
+    /* Height of the part that stays visible: card padding, number and one title line */
+    --step: 70px;
+    position: sticky;
+    top: 140px;
+    padding-top: calc(var(--i) * var(--step));
+    padding-bottom: calc((var(--n) - 1 - var(--i)) * var(--step));
+  }
+
+  .stack-step + .stack-step {
+    margin-top: calc(16px - (var(--n) - 1) * var(--step));
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .stack-step {
+    top: 112px;
+  }
+}
+
+@media (min-width: 640px) {
+  .stack-step {
+    --step: 72px;
+  }
 }

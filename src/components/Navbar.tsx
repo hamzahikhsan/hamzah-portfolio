@@ -1,13 +1,24 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { TransitionLink } from "@/components/motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Menu, X } from "lucide-react";
 
+function subscribeScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+}
+
 export const Navbar: React.FC = () => {
+  // Solid backdrop once the page has scrolled, so content never runs into the logo or links.
+  const scrolled = useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY > 24,
+    () => false
+  );
   const pathname = usePathname();
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,7 +36,13 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none transition-colors duration-300">
+    <header
+      className={`pointer-events-none fixed left-0 right-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled
+          ? "border-[var(--text-main)]/10 bg-[var(--bg-canvas)]/90 backdrop-blur-md"
+          : "border-transparent"
+      }`}
+    >
       <div className="max-w-[1720px] mx-auto px-6 sm:px-12 py-5 sm:py-6 flex items-center justify-between">
         {/* Brand Monogram Mark (Left) — click always returns to Home (/) */}
         <div className="pointer-events-auto">
@@ -104,7 +121,7 @@ export const Navbar: React.FC = () => {
           {/* Mobile hamburger toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[var(--text-main)] hover:text-[#F10000] transition-colors"
+            className="md:hidden p-2.5 text-[var(--text-main)] hover:text-[#F10000] transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -114,7 +131,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto md:hidden fixed inset-0 top-[75px] bg-[var(--bg-canvas)] px-8 py-10 flex flex-col justify-between z-40 border-t border-[var(--text-main)]/10">
+        <div className="pointer-events-auto md:hidden absolute inset-x-0 top-full h-[calc(100dvh-100%)] bg-[var(--bg-canvas)] px-8 py-10 flex flex-col justify-between z-40 border-t border-[var(--text-main)]/10">
           <div className="space-y-6">
             {navLinks.map((link) => (
               <TransitionLink

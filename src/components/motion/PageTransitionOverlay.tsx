@@ -28,7 +28,7 @@ interface RouteTransitionConfig {
 const ROUTE_CONFIGS: Record<string, RouteTransitionConfig> = {
   "/": {
     label: "HAMZAH IKHSAN",
-    points: ["Rebel", "Entrepreneur", "Disruptor", "Designer"],
+    points: ["Rebel", "Disruptor", "Product Designer", "Portfolio"],
   },
   "/life": {
     label: "MY LIFE",
@@ -38,7 +38,7 @@ const ROUTE_CONFIGS: Record<string, RouteTransitionConfig> = {
     label: "MY LOVES",
     points: [
       "Cinema & Sci-Fi",
-      "Analog Turntable",
+      "Music",
       "Kinetic AMV",
       "Mechanical Speed",
     ],
@@ -70,15 +70,6 @@ const ROUTE_CONFIGS: Record<string, RouteTransitionConfig> = {
       "Collaborations",
     ],
   },
-  "/about": {
-    label: "ABOUT ME",
-    points: [
-      "Product Designer",
-      "Swiss Brutalist",
-      "UI/UX Trainer",
-      "MVP Engineer",
-    ],
-  },
   "/preview": {
     label: "PREVIEW SANDBOX",
     points: ["Internal Sandbox", "UI Primitives", "Motion Lab", "Noindex"],
@@ -91,12 +82,14 @@ const WORK_SLUG_LABELS: Record<string, string> = {
   maioffice: "MAIOFFICE",
   "laju-pos": "LAJU POS",
   vendora: "VENDORA UI KIT",
+  mlaku: "MLAKU",
+  "martial-art-3d": "MARTIAL ART 3D",
   "bbpvp-ai-mentorship": "BBPVP AI MENTORSHIP",
 };
 
 const CASE_STUDY_POINTS: readonly [string, string, string, string] = [
   "Case Study",
-  "Verified Metrics",
+  "Process",
   "System Craft",
   "Deep Dive",
 ];
