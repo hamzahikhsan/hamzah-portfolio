@@ -66,7 +66,7 @@ export const WordScrub: React.FC<WordScrubProps> = ({
   }, [children, startTrigger, endTrigger]);
 
   return (
-    <div ref={containerRef} className={`select-none ${className}`}>
+    <div ref={containerRef} className={className}>
       {words.map((word, index) => {
         const cleanWord = word.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
         const isHighlight = highlightWords.some(
