@@ -43,7 +43,7 @@ const SERVICES = [
       "Interactive High-Fidelity Prototyping",
     ],
     description:
-      "Turning dense product workflows into clear, fast interfaces. Every decision is measured against task completion speed and verified user satisfaction.",
+      "Turning dense product workflows into clear, fast interfaces. Every decision is measured against task completion speed and usability testing.",
   },
   {
     number: "02",
@@ -56,7 +56,7 @@ const SERVICES = [
       "Figma Dev Mode Handoff Specs",
     ],
     description:
-      "Building scalable digital foundations that eliminate designer-to-developer friction. 200+ battle-tested components designed for rapid reuse.",
+      "Building scalable digital foundations that eliminate designer-to-developer friction. Components are built once and reused.",
   },
   {
     number: "03",
@@ -69,7 +69,7 @@ const SERVICES = [
       "10-Day Production Sprints",
     ],
     description:
-      "Translating Figma systems directly into production Next.js code. Production-ready web applications deployed with sub-second performance and hardened Nginx infra.",
+      "Translating Figma systems directly into production Next.js code. Web applications are built and deployed as fast static sites.",
   },
 ];
 
@@ -186,9 +186,7 @@ export default function WorkPage() {
 
       <InfiniteProjectGallery
         variant="catalog"
-        index="02"
-        title="INTERACTIVE WORK INGRESS"
-        subtitle="FLAGSHIP INTERFACES FLOATING IN 3D. CLICK AN IMAGE TO FOCUS, THEN JUMP INTO THE CASE STUDY."
+        subtitle="Project screens floating in 3D. Click an image to focus it, then open its case study."
       />
 
       {/* Selected Works Component */}

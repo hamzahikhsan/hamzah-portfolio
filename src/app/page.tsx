@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/editorial/hamzah-life-capsule.webp",
-        width: 1280,
-        height: 720,
-        alt: "Hamzah Ikhsan — Product Designer and Design-to-Code Portfolio",
+        url: "/assets/hamzah-splash-presenting.webp",
+        width: 1536,
+        height: 1024,
+        alt: "Hamzah Ikhsan presenting at a whiteboard",
       },
     ],
   },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Hamzah Ikhsan — Rebel • Disruptor • Product Designer",
     description:
       "Portfolio of Hamzah Ikhsan, Product Designer & Design-to-Code Engineer in Indonesia shipping Next.js MVPs, Figma systems, and 3D web experiences.",
-    images: ["/assets/editorial/hamzah-life-capsule.webp"],
+    images: ["/assets/hamzah-splash-presenting.webp"],
   },
 };
 

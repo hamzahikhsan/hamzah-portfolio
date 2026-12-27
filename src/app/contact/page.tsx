@@ -44,7 +44,7 @@ const PROFILE_LINKS = [
 const FAQ_ITEMS = [
   {
     q: "How does the 10-Day Design-to-Code MVP Sprint work?",
-    a: "We start with a 2-day discovery and information architecture tear-down. Days 3-5 focus on interactive Figma high-fidelity prototypes with verified design tokens. Days 6-10 are spent in pure Next.js 16 + Tailwind CSS v4 code execution, delivering a production-ready repository ready for immediate deployment.",
+    a: "We start with a 2-day discovery and information architecture tear-down. Days 3-5 focus on interactive Figma high-fidelity prototypes with design tokens. Days 6-10 are spent in pure Next.js 16 + Tailwind CSS v4 code execution, delivering a production-ready repository ready for immediate deployment.",
   },
   {
     q: "Can you work with our existing engineering team?",
@@ -52,7 +52,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What types of products do you specialize in?",
-    a: "High-density B2B SaaS applications, autonomous AI productivity platforms (like MAIOFFICE), multi-store retail POS interfaces (like LAJU POS), and high-conversion editorial e-commerce stores.",
+    a: "High-density B2B SaaS applications, AI-assisted productivity tools (like MAIOFFICE), multi-store retail POS interfaces (like LAJU POS), and high-conversion editorial e-commerce stores.",
   },
   {
     q: "Are you available for corporate training or institutional workshops?",

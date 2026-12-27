@@ -44,8 +44,8 @@ export const ARCHIVE_IMAGES: GalleryMedia[] = [
     "E-COMMERCE · 3D",
     "/work/euphoric-disorder/"
   ),
-  G("design-verse", 1024, 733, "DESIGN VERSE", "BRAND · WEB"),
-  G("handcook", 1024, 768, "HANDCOOK", "APP · UI"),
+  G("design-verse", 1024, 733, "DESIGN VERSE", "UI/UX · BOOK"),
+  G("handcook", 1024, 768, "HANDCOOK", "LANDING PAGE"),
   G(
     "faza-rent-car",
     1024,
@@ -54,9 +54,9 @@ export const ARCHIVE_IMAGES: GalleryMedia[] = [
     "BOOKING · WEB",
     "/work/faza-rent-car/"
   ),
-  G("martial-art-3d", 1024, 1024, "MARTIAL ART 3D", "3D · RENDER"),
-  G("mlaku", 1024, 1024, "MLAKU", "3D · ICON PACK"),
-  G("hilangi-indocamp", 1024, 1024, "HILANGI INDOCAMP", "BRAND · IDENTITY"),
+  G("martial-art-3d", 1024, 1024, "MARTIAL ART 3D", "3D · ICON PACK", "/work/martial-art-3d/"),
+  G("mlaku", 1024, 1024, "MLAKU", "UI · TRAVEL WEBSITE", "/work/mlaku/"),
+  G("hilangi-indocamp", 1024, 1024, "HILANG-INDOCAMP", "3D · MOTION"),
   G("man-in-clift", 819, 1024, "MAN IN CLIFT", "POSTER · ART"),
   G("hamzah-casual", 800, 1024, "HAMZAH", "PORTRAIT"),
 ];
@@ -76,16 +76,12 @@ export const CATALOG_IMAGES: GalleryMedia[] = ARCHIVE_IMAGES.filter((m) =>
 
 type Props = {
   variant: "ambient" | "catalog";
-  index: string;
-  title: string;
   subtitle: string;
   height?: string;
 };
 
 export default function InfiniteProjectGallery({
   variant,
-  index,
-  title,
   subtitle,
   height = "clamp(420px, 75vh, 700px)",
 }: Props) {
@@ -127,9 +123,6 @@ export default function InfiniteProjectGallery({
     <section className="border-t border-b border-[var(--text-main)]/15 bg-[#080808] text-white">
       <div className="px-6 sm:px-12 pt-16 sm:pt-24 pb-8 max-w-[1920px] mx-auto flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[11px] sm:text-xs tracking-[0.25em] text-[#F10000] mb-4">
-            {index} {"//"} {title}
-          </p>
           <h2 className="font-black uppercase leading-[0.9] tracking-tighter text-[clamp(2.5rem,7vw,6.5rem)]">
             {variant === "ambient" ? (
               <>
@@ -146,7 +139,7 @@ export default function InfiniteProjectGallery({
             )}
           </h2>
         </div>
-        <p className="font-mono text-[11px] sm:text-xs tracking-wider text-white/60 max-w-md leading-relaxed">
+        <p className="max-w-md leading-relaxed text-white/70">
           {subtitle}
         </p>
       </div>
@@ -174,13 +167,11 @@ export default function InfiniteProjectGallery({
           onFocusChange={setFocus}
         />
 
-        {/* HUD */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between p-4 sm:p-6 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] text-white/70">
-          <span>
-            [{engaged ? "INTERACTIVE" : "IDLE"}] · {images.length} ARTIFACTS
-          </span>
-          <span>{engaged ? "ESC TO RELEASE SCROLL" : ""}</span>
-        </div>
+        {engaged && (
+          <p className="pointer-events-none absolute right-4 top-4 text-sm text-white/70 sm:right-6 sm:top-6">
+            Press Esc to scroll again
+          </p>
+        )}
 
         {!engaged && (
           <button
@@ -190,21 +181,21 @@ export default function InfiniteProjectGallery({
             aria-label="Enable interactive 3D archive"
             className="absolute inset-0 w-full h-full cursor-pointer flex items-end justify-center pb-8 bg-transparent"
           >
-            <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] border border-white/60 bg-black/60 px-5 py-3 hover:bg-[#F10000] hover:border-[#F10000] transition-colors">
-              [ CLICK / TAP TO DRIFT ]
+            <span className="text-sm font-medium border border-white/60 bg-black/60 px-5 py-3 hover:bg-[#F10000] hover:border-[#F10000] transition-colors">
+              Explore the field
             </span>
           </button>
         )}
 
         {engaged && (
-          <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] tracking-[0.18em]">
+          <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3 font-mono text-sm">
             <span className="text-white/60">
-              DRAG · SCROLL/PINCH TO ZOOM · CLICK IMAGE TO FOCUS
+              Drag to move, scroll or pinch to zoom, click an image to focus
             </span>
             <div className="flex items-center gap-3">
               {focus && (
                 <span className="bg-white text-black px-3 py-2">
-                  {focus.label} — {focus.meta}
+                  {focus.label}, {focus.meta}
                 </span>
               )}
               {focus?.href && (
@@ -213,7 +204,7 @@ export default function InfiniteProjectGallery({
                   data-cursor="VIEW"
                   className="bg-[#F10000] text-white px-3 py-2 hover:bg-white hover:text-black transition-colors"
                 >
-                  OPEN CASE STUDY →
+                  Open case study
                 </Link>
               )}
               <button
@@ -222,7 +213,7 @@ export default function InfiniteProjectGallery({
                 onClick={() => setEngaged(false)}
                 className="border border-white/60 px-3 py-2 hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
-                EXIT
+                Exit
               </button>
             </div>
           </div>

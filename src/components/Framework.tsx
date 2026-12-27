@@ -19,7 +19,7 @@ export const Framework: React.FC = () => {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md uppercase">
-            A battle-tested production pipeline that transforms concept briefs into live, high-performing web apps.
+            The process I follow from a concept brief to a live web app.
           </p>
         </div>
 

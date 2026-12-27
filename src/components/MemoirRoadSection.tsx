@@ -139,16 +139,16 @@ export const MemoirRoadSection: React.FC = () => {
             {/* Act 2 */}
             <div className="space-y-4 pt-6 border-t border-[var(--text-main)]/15">
               <span className="text-xs font-mono uppercase tracking-widest text-[#F10000] font-bold block">
-                [ ACT 02 // THE CRUCIBLE &amp; PRODUCTION SPRINT ]
+                [ ACT 02 // REAL PRODUCT WORK ]
               </span>
               <h3 className="font-['Right_Grotesk',Impact,sans-serif] text-3xl sm:text-4xl font-bold uppercase text-[var(--text-main)] tracking-tight">
-                Architecting Enterprise Software
+                Designing For A Real Team
               </h3>
               <p className="memoir-p">
-                Stepping into product roles at <strong className="text-[var(--text-main)]">MAIA Digital</strong> and collaborating with fast-moving startup founders forced me to forge a new workflow: <strong className="text-[#F10000]">Design-to-Code in 10-Day Sprints</strong>.
+                Stepping into product roles at <strong className="text-[var(--text-main)]">MAIA Digital</strong> and building alongside a real team pushed me toward a new workflow: <strong className="text-[#F10000]">Design-to-Code in 10-Day Sprints</strong>.
               </p>
               <p className="memoir-p">
-                Leading the product design and frontend execution for <strong className="text-[var(--text-main)]">MAIOFFICE</strong> wasn’t just about making slick dark-mode screens. It meant designing real-time AI transcription flows, architecting strict design token pipelines, and achieving a benchmark <strong className="text-[var(--text-main)]">6.1 / 7.0 Single Ease Question score</strong> from enterprise users.
+                On <strong className="text-[var(--text-main)]">MAIOFFICE</strong>, an internal project management tool, I handled UX research and the AI feature design while Ismail focused on the core module. Usability testing with 3 first-time users averaged <strong className="text-[var(--text-main)]">6.1 out of 7 on the Single Ease Question</strong>.
               </p>
             </div>
 

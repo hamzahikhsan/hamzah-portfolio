@@ -14,30 +14,41 @@ interface PageHeroProps {
   leftDescriptors?: string[];
   missionText?: string;
   massiveTitle: string;
+  /** Screen-reader heading when the big title alone is not enough. */
+  heading?: string;
   portraitImage?: string;
   portraitAlt?: string;
   revealImage?: string;
-  portraitWidth?: string;
+  portraitShape?: keyof typeof PORTRAIT_SHAPES;
   portraitMaskStop?: string;
   revealMode?: "brush" | "hover-bloom";
   blobRadius?: number;
   blobFadeSpeed?: number;
-  minHeight?: string;
 }
 
+/**
+ * The portrait is sized by height, so its empty sides may run past the screen.
+ * `maxHeight` is the height at which the visible figure is as wide as the screen,
+ * `lift` pulls the head up between the two text columns on wide screens.
+ */
+const PORTRAIT_SHAPES = {
+  bust: { aspect: "1200 / 1536", maxHeight: "175vw", lift: "lg:-mt-[6svh]" },
+  wide: { aspect: "1200 / 1400", maxHeight: "124vw", lift: "-mt-[6svh] mb-[max(56px,9vw)] lg:-mt-[13svh] lg:mb-0" },
+};
+
 export const PageHero: React.FC<PageHeroProps> = ({
-  leftDescriptors = ["Rebel", "Entrepreneur", "Disruptor", "Designer"],
-  missionText = "My passion is creating meaningful products for the world that solve real problems, delight users, and exceed expectations.",
+  leftDescriptors = [],
+  missionText = "",
   massiveTitle,
+  heading,
   portraitImage = "/assets/hamzah-formal-crop.webp",
   portraitAlt,
   revealImage,
-  portraitWidth = "clamp(260px, 36vw, 660px)",
+  portraitShape = "bust",
   portraitMaskStop = "84%",
   revealMode = "brush",
   blobRadius = 0.35,
   blobFadeSpeed = 2.2,
-  minHeight = "100svh",
 }) => {
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroTopRef = useRef<HTMLDivElement>(null);
@@ -147,19 +158,21 @@ export const PageHero: React.FC<PageHeroProps> = ({
     };
   }, []);
 
+  const shape = PORTRAIT_SHAPES[portraitShape];
   const portraitMask = `linear-gradient(to bottom, #000 0%, #000 ${portraitMaskStop}, transparent 100%)`;
 
   return (
+    // The hero is only as tall as its text plus portrait, and never taller than the screen,
+    // so narrow and tall windows do not open a gap between the two.
     <section
       ref={heroSectionRef}
-      className="relative w-full overflow-hidden select-none bg-[var(--bg-canvas)] transition-colors duration-300"
-      style={{ minHeight }}
+      className="relative flex max-h-[100svh] min-h-[520px] w-full flex-col overflow-hidden select-none bg-[var(--bg-canvas)] transition-colors duration-300"
     >
-      <h1 className="sr-only">{massiveTitle}</h1>
+      <h1 className="sr-only">{heading ?? massiveTitle}</h1>
       {/* Z-30: Top row — role descriptors (left) + mission (right) */}
       <div
         ref={heroTopRef}
-        className="relative z-30 max-w-[1720px] mx-auto w-full px-5 sm:px-12 pt-20 sm:pt-28 pointer-events-none will-change-transform"
+        className="relative z-30 max-w-[1720px] mx-auto w-full shrink-0 px-5 sm:px-12 pt-24 sm:pt-28 pointer-events-none will-change-transform"
       >
         <div
           ref={heroTopInnerRef}
@@ -193,20 +206,20 @@ export const PageHero: React.FC<PageHeroProps> = ({
         </div>
       </div>
 
-      {/* Z-20: Portrait graphic layer — center bottom-aligned (bottom edge masked smoothly without dimming the red nameplate) */}
+      {/* Z-20: Portrait stage, fills the height left under the text */}
       <div
         ref={heroPortraitRef}
-        className="absolute inset-x-0 bottom-0 z-20 flex justify-center items-end pointer-events-none will-change-transform"
+        className={`relative z-20 min-h-0 pointer-events-none will-change-transform ${shape.lift}`}
         style={{
-          top: 0,
+          flex: `0 1 min(86svh, ${shape.maxHeight})`,
           maskImage: portraitMask,
           WebkitMaskImage: portraitMask,
         }}
       >
         <div
           data-cursor={revealImage ? "PLAY" : undefined}
-          className="relative pointer-events-auto h-full flex items-end justify-center"
-          style={{ width: portraitWidth }}
+          className="absolute inset-y-0 left-1/2 -translate-x-1/2 pointer-events-auto flex items-end justify-center"
+          style={{ aspectRatio: shape.aspect }}
         >
           {revealImage ? (
             <InteractivePortrait
@@ -228,7 +241,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
               <img
                 src={portraitImage}
                 alt={portraitAlt ?? massiveTitle}
-                className="w-full h-full max-h-[82vh] object-contain object-bottom pointer-events-none select-none filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.55)]"
+                className="w-full h-full object-contain object-bottom pointer-events-none select-none filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.55)]"
               />
             </motion.div>
           )}
@@ -244,10 +257,10 @@ export const PageHero: React.FC<PageHeroProps> = ({
           <svg
             width="100%"
             viewBox="0 0 1000 165"
-            preserveAspectRatio="xMidYMax meet"
+            preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
-            className="w-full h-auto block"
+            className="block h-[max(96px,16.5vw)] w-full"
             style={{ display: "block" }}
           >
             <text
